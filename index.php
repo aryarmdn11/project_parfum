@@ -69,7 +69,7 @@ require __DIR__ . '/includes/header.php';
         <a class="solid-btn" href="<?= h(url('lineup.php')) ?>">Discover our Collections</a>
       </div>
       <div class="home-hero-visual">
-        <div class="arch"><img src="<?= h(url('assets/orlune-box-set.png')) ?>" alt="ATEA Parfums Orlune, botol dan rigid box"></div>
+        <div class="arch"><img src="<?= h(url('assets/orlune-box-set.svg')) ?>" alt="ATEA Parfums Orlune, botol dan rigid box"></div>
         <span class="hero-note note-top">EXTRAIT DE PARFUM</span>
       </div>
     </section>
