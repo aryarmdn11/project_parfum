@@ -1,4 +1,22 @@
- :root{--wine:#710014;--paper:#F2F1ED;--ink:#30251f;--muted:#756b64;--gold:#b89465;--line:#d9d3cb;--serif:"Italiana",Georgia,serif;--sans:"DM Sans",Arial,sans-serif}
+
+@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&display=swap');
+
+@font-face {
+    font-family: "Aileron";
+    src: url("assets/fonts/Aileron-Regular.otf") format("opentype");
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Aileron";
+    src: url("assets/fonts/Aileron-Bold.otf") format("opentype");
+    font-weight: 700;
+    font-style: normal;
+}
+
+
+:root{--wine:#710014;--paper:#F2F1ED;--ink:#30251f;--muted:#756b64;--gold:#b89465;--line:#d9d3cb;--serif:"Libre Baskerville",Georgia,serif;--sans:"Aileron",Arial,sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:14px}a{color:inherit;text-decoration:none}button,input,select{font:inherit}.announcement{height:28px;background:var(--wine);color:#f8eee5;text-align:center;display:flex;align-items:center;justify-content:center;gap:8px;font-size:9px;letter-spacing:1.4px}.announcement span{color:#d7b68f}.site-header{height:92px;background:var(--wine);color:#fff;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 4.5%;position:sticky;top:0;z-index:20;border-bottom:1px solid #ffffff1c}.nav-left{display:flex;align-items:center;gap:35px}.nav-left a{font-size:14px;position:relative;opacity:.92}.nav-left a:after{content:"";height:1px;background:#fff;position:absolute;bottom:-9px;left:0;width:0;transition:width .25s}.nav-left a:hover:after{width:100%}.brand{width:170px;display:flex;justify-content:center}.brand img{width:100%;height:64px;object-fit:contain}.nav-actions{display:flex;justify-content:flex-end;gap:22px}.icon-btn{width:30px;height:34px;border:0;background:none;color:white;display:grid;place-items:center;position:relative;cursor:pointer}.icon-btn svg{width:23px;fill:none;stroke:currentColor;stroke-width:1.3}.bag-button span{position:absolute;right:-5px;top:-2px;border-radius:50%;background:var(--paper);color:var(--wine);font-size:9px;width:16px;height:16px;display:grid;place-items:center}.mobile-menu{display:none}.search-panel{display:none;position:absolute;top:100%;left:0;width:100%;padding:16px 5%;background:var(--wine);border-top:1px solid #ffffff2b}.search-panel.open{display:flex}.search-panel input{width:100%;background:transparent;border:0;border-bottom:1px solid #ffffff8a;color:white;padding:12px 0;outline:none}.search-panel input::placeholder{color:#e0c9c9}.search-panel button{background:none;border:0;color:white;font-size:25px}
 .hero{min-height:560px;padding:65px 8% 45px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5%;position:relative;overflow:hidden;background:var(--paper)}.hero-copy{max-width:490px;z-index:1}.eyebrow{font-size:10px;letter-spacing:2.3px;color:var(--wine);font-weight:600;margin:0 0 20px}.hero h1,.section-heading h2,.story-copy h2{font:normal clamp(48px,5.4vw,78px)/.98 var(--serif);letter-spacing:-1.5px;margin:0 0 25px}.hero h1 em,.section-heading h2 em,.story-copy h2 em{font-weight:400;color:var(--wine)}.hero-description{font-size:14px;line-height:1.9;color:#665a52;max-width:410px;margin:0 0 28px}.outline-link{display:inline-flex;align-items:center;gap:30px;border:1px solid var(--wine);padding:14px 18px;color:var(--wine);font-size:10px;letter-spacing:1.2px;transition:.25s}.outline-link:hover{background:var(--wine);color:white}.outline-link span,.text-link span{font-size:16px}.hero-visual{height:420px;position:relative;display:grid;place-items:center}.hero-orbit{position:absolute;width:min(34vw,390px);height:min(34vw,390px);border:1px solid #71001425;border-radius:50%}.hero-product{width:min(100%,500px);height:100%;object-fit:contain;position:relative;mix-blend-mode:multiply;filter:saturate(.92)}.hero-note{position:absolute;color:var(--wine);font-size:9px;letter-spacing:2px}.note-top{top:15px;right:0;writing-mode:vertical-rl}.note-bottom{bottom:8px;left:0}.hero-index{position:absolute;bottom:28px;left:8%;display:flex;align-items:center;gap:12px;color:#8d8177;font-size:9px;letter-spacing:1px}.hero-index span:first-child{color:var(--wine)}.hero-index i{height:1px;width:42px;background:var(--gold)}
 .intro-strip{background:#e9e5de;min-height:85px;padding:20px 8%;display:flex;align-items:center;justify-content:space-between;gap:20px}.intro-strip p{font-size:10px;letter-spacing:2px;color:var(--wine);font-weight:600}.intro-strip span{color:#756b64;font-family:var(--serif);font-size:21px}.section-wrap{padding:88px 4.5% 100px}.section-heading{display:flex;align-items:end;justify-content:space-between;margin-bottom:44px}.section-heading .eyebrow{margin-bottom:13px}.section-heading h2{font-size:clamp(42px,4vw,60px);margin:0}.collection-intro{color:#756b64;line-height:1.8;font-size:12px;margin:0 0 6px}.collection-tools{height:48px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start;color:#786d64;font-size:10px;letter-spacing:1px}.tool-right{display:flex;gap:15px;align-items:center}.sort-label{font-size:9px;letter-spacing:1.2px}.tool-right select{border:0;background:transparent;color:var(--ink);outline:none;cursor:pointer;font-size:11px}.product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 22px;padding-top:22px}.product-card{min-width:0;cursor:pointer;position:relative}.product-image{position:relative;aspect-ratio: .79;background:#fff;border:1px solid #d7d1ca;border-radius:9px;overflow:hidden;display:grid;place-items:center;transition:border-color .25s}.product-card:hover .product-image{border-color:var(--wine)}.product-image img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:12px;transition:opacity .4s,transform .6s;mix-blend-mode:multiply}.product-image .box-image{opacity:0;transform:scale(.97)}.product-card:hover .product-image .bottle-image{opacity:0;transform:scale(1.03)}.product-card:hover .product-image .box-image{opacity:1;transform:scale(1)}.quick-view{position:absolute;left:12px;right:12px;bottom:12px;background:var(--wine);color:white;text-align:center;padding:12px 8px;font-size:9px;letter-spacing:1.5px;opacity:0;transform:translateY(6px);transition:.25s}.product-card:hover .quick-view{opacity:1;transform:translateY(0)}.product-meta{padding:17px 2px 0;display:flex;justify-content:space-between;gap:8px;align-items:start}.product-name{font:normal 23px var(--serif);margin:0 0 7px}.product-type{color:#84796f;font-size:9px;letter-spacing:1.2px}.product-price{font-size:12px;white-space:nowrap;padding-top:4px}.product-description{font-size:11px;color:#80756d;line-height:1.7;margin:10px 0 0}.empty-state{text-align:center;padding:60px 0;color:var(--muted)}
@@ -360,4 +378,195 @@ details summary{cursor:pointer;font-size:12px;color:var(--wine);margin-bottom:6p
     background-clip: text;
     -webkit-text-fill-color: transparent;
     color: transparent;
+}
+
+
+
+/* ===== PROFIL ANGGOTA KELOMPOK ===== */
+
+.team-grid .team-card {
+    min-width: 0;
+}
+
+.team-card .product-meta {
+    display: block;
+    padding: 17px 2px 0;
+}
+
+.team-card .product-name {
+    margin: 0 0 12px;
+    line-height: 1.3;
+    overflow-wrap: break-word;
+}
+
+
+
+/* Asal sekolah anggota */
+.team-grid .team-card > .product-description {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box;
+    margin: 12px 0 0 !important;
+    padding: 0 !important;
+
+    white-space: normal !important;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+
+    font-size: 11px;
+    line-height: 1.9;
+    font-weight: 400;
+    font-style: normal;
+}
+
+
+/* Bagian quotes */
+.team-card .team-quotes {
+    display: block;
+    width: 100%;
+    margin-top: 24px;
+    padding-top: 15px;
+    border-top: 1px solid var(--line);
+    box-sizing: border-box;
+}
+
+.team-card .team-quotes .product-type {
+    display: block;
+    margin: 0 0 10px;
+}
+
+.team-card .team-quotes p {
+    margin: 0;
+    padding: 0;
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 400;
+    font-style: normal;
+    line-height: 1.9;
+    color: #80756d;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+/* Tampilan HP */
+@media (max-width: 680px) {
+    .team-card .product-description {
+        font-size: 10px;
+        line-height: 1.8;
+    }
+
+    .team-card .team-quotes {
+        margin-top: 20px;
+        padding-top: 13px;
+    }
+
+    .team-card .team-quotes p {
+        font-size: 10px;
+        line-height: 1.8;
+    }
+}
+
+/* Daftar asal sekolah anggota */
+.team-card .team-schools {
+    list-style: none;
+    margin: 12px 0 0;
+    padding: 0;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.team-card .team-schools li {
+    display: block;
+    margin: 0 0 6px;
+    padding: 0;
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.7;
+    color: #80756d;
+    overflow-wrap: anywhere;
+}
+
+.team-card .team-schools li::before {
+    content: "- ";
+}
+
+/* HOVER LIFT FOTO ANGGOTA ATEA */
+.team-grid .team-card .product-image {
+    position: relative;
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease,
+        border-color 0.35s ease;
+}
+
+.team-grid .team-card:hover .product-image {
+    transform: translateY(-10px);
+    box-shadow: 0 14px 28px rgba(40, 20, 15, 0.20);
+    border-color: var(--wine);
+}
+
+.team-grid .team-card .product-image img {
+    padding: 5px;
+}
+
+/* Samakan background frame foto anggota dengan halaman */
+.team-grid .team-card .product-image {
+    background: #f3f1ed;
+}
+
+/* Kecilkan gambar parfum, bentuk lengkungan tetap */
+.home-hero-visual .arch img {
+    transform: scale(0.82);
+    transform-origin: center center;
+}
+
+/* Posisi ikon mata di dalam kolom password */
+.auth-card .password-wrapper {
+    position: relative;
+    width: 100%;
+    margin-top: 8px;
+}
+
+.auth-card .password-wrapper input {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding-right: 45px;
+}
+
+.auth-card .toggle-password {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+
+    width: 28px;
+    height: 28px;
+    padding: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    outline: none;
+    background: transparent;
+    box-shadow: none;
+    color: #80756d;
+    cursor: pointer;
+}
+
+.auth-card .toggle-password:hover,
+.auth-card .toggle-password:focus,
+.auth-card .toggle-password:active {
+    background: transparent;
+    box-shadow: none;
+    color: #c7d2ff;
+}
+
+.auth-card .toggle-password svg {
+    display: block;
+    pointer-events: none;
 }
