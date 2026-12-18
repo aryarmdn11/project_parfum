@@ -26,7 +26,7 @@ $navItems = [['home', 'index.php', 'Home'], ['lineup', 'lineup.php', 'Lineup'], 
     <span class="nav-m-sep"></span>
     <?php if ($user): ?>
       <a class="nav-m" href="<?= h(url('orders.php')) ?>">Pesanan Saya</a>
-      <?php if ($user['role'] === 'admin'): ?><a class="nav-m" href="<?= h(url('admin/index.php')) ?>">Panel Admin</a><?php endif; ?>
+      <?php if ($user['role'] === 'admin'): ?><a class="nav-m" href="<?= h(url('admin/dashboard.php')) ?>">Panel Admin</a><?php endif; ?>
       <form class="nav-m" method="post" action="<?= h(url('logout.php')) ?>"><?= csrf_field() ?><button type="submit">Logout</button></form>
     <?php else: ?>
       <a class="nav-m" href="<?= h(url('login.php')) ?>">Login</a>
@@ -42,7 +42,7 @@ $navItems = [['home', 'index.php', 'Home'], ['lineup', 'lineup.php', 'Lineup'], 
         <div class="account-menu" id="accountMenu">
           <p>Halo, <b><?= h(strtok($user['nama'], ' ')) ?></b></p>
           <a href="<?= h(url('orders.php')) ?>">Pesanan Saya</a>
-          <?php if ($user['role'] === 'admin'): ?><a href="<?= h(url('admin/index.php')) ?>">Panel Admin</a><?php endif; ?>
+          <?php if ($user['role'] === 'admin'): ?><a href="<?= h(url('admin/dashboard.php')) ?>">Panel Admin</a><?php endif; ?>
           <form method="post" action="<?= h(url('logout.php')) ?>"><?= csrf_field() ?><button type="submit">Logout</button></form>
         </div>
       <?php else: ?>

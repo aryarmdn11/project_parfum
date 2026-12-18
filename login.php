@@ -22,7 +22,20 @@ document.addEventListener('DOMContentLoaded', function () {
 <?php
 require __DIR__ . '/includes/bootstrap.php';
 $next = $_GET['next'] ?? $_POST['next'] ?? '';
-if (current_user()) redirect(safe_next($next));
+
+function login_destination(?array $user, string $next): string {
+    if (!$user) return url('index.php');
+    // Admin yang masuk dari ikon akun diarahkan ke dashboard admin.
+    if (($user['role'] ?? '') === 'admin') {
+        if ($next !== '' && str_starts_with($next, 'admin/')) return safe_next($next);
+        return url('admin/dashboard.php');
+    }
+    // Customer tidak boleh diarahkan ke halaman admin lewat parameter next.
+    if ($next !== '' && str_starts_with($next, 'admin/')) return url('index.php');
+    return $next !== '' ? safe_next($next) : url('index.php');
+}
+
+if ($signedInUser = current_user()) redirect(login_destination($signedInUser, (string)$next));
 
 $error = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -41,7 +54,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($row && password_verify($pass, $hash)) {
             unset($_SESSION['login_fail']);
             login_user((int)$row['id_user']);
-            redirect(safe_next($next));
+            $userQuery = db()->prepare('SELECT id_user, nama, email, no_telepon, role FROM `user` WHERE id_user = ?');
+            $userQuery->execute([(int)$row['id_user']]);
+            $signedInUser = $userQuery->fetch() ?: null;
+            redirect(login_destination($signedInUser, (string)$next));
         }
         $fails['n']++; $_SESSION['login_fail'] = $fails;
         $error = 'Email atau password salah.';

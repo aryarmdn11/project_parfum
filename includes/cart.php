@@ -39,12 +39,15 @@ function cart_payload(int $uid): array {
 }
 
 /** Membuat pesanan dari keranjang. Mengembalikan id_order. Melempar RuntimeException bila gagal. */
-function place_order(int $uid, string $alamat, string $metode): int {
+function place_order(int $uid, string $alamat, string $metode, ?int $buyVariant = null): int {
     $pdo = db();
     $pdo->beginTransaction();
     try {
-        $items = cart_items($uid, true);
-        if (!$items) throw new RuntimeException('Keranjang kamu kosong.');
+        if ($buyVariant) {
+            $qv = $pdo->prepare("SELECT v.id_variant, 1 AS jumlah, v.ukuran_ml, v.harga, v.stok, v.status_variant, p.nama_produk, p.konsentrasi, p.gambar, p.status_produk FROM produk_variants v JOIN produk p ON p.id_produk=v.id_produk WHERE v.id_variant=?" . for_update());
+            $qv->execute([$buyVariant]); $items = $qv->fetchAll();
+        } else { $items = cart_items($uid, true); }
+        if (!$items) throw new RuntimeException('Keranjang kamu kosong atau produk tidak tersedia.');
         $total = 0.0;
         foreach ($items as $r) {
             if ($r['status_variant'] !== 'aktif' || $r['status_produk'] !== 'aktif')
@@ -69,8 +72,7 @@ function place_order(int $uid, string $alamat, string $metode): int {
         $ref = 'ATEA-' . date('Ymd') . '-' . str_pad((string)$oid, 5, '0', STR_PAD_LEFT);
         $pdo->prepare("INSERT INTO payments (id_order, metode_pembayaran, tanggal_pembayaran, jumlah_pembayaran, status_pembayaran, nomor_referensi)
                        VALUES (?, ?, NULL, ?, 'pending', ?)")->execute([$oid, $metode, $total, $ref]);
-        $cid = cart_id($uid);
-        if ($cid) $pdo->prepare('DELETE FROM cart_items WHERE id_cart = ?')->execute([$cid]);
+        if (!$buyVariant) { $cid = cart_id($uid); if ($cid) $pdo->prepare('DELETE FROM cart_items WHERE id_cart = ?')->execute([$cid]); }
         $pdo->commit();
         return $oid;
     } catch (Throwable $e) {

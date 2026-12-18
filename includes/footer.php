@@ -48,7 +48,7 @@ $boot = [
       <h3>SIZE</h3>
       <div class="size-options" id="sizeOptions" role="radiogroup" aria-label="Pilih ukuran"></div>
       <p class="stock-note" id="stockNote"></p>
-      <div class="detail-buy"><div><span class="price-label">PRICE</span><strong id="detailPrice"></strong></div><button id="addToBag">ADD TO CART <span>↗</span></button></div>
+      <div class="detail-buy detail-buy-actions"><div><span class="price-label">PRICE</span><strong id="detailPrice"></strong></div><div class="buy-buttons"><button type="button" id="buyNow">BUY NOW <span>↗</span></button><button type="button" id="addToBag" class="add-cart-btn">ADD TO CART</button></div></div>
       <div class="detail-rule"></div>
       <h3>REVIEWS</h3>
       <div id="reviewList" class="review-list"></div>

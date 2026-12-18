@@ -47,6 +47,11 @@ require __DIR__ . '/includes/header.php';
           <li><span><?= h($i['nama_produk']) ?> <?= (int)$i['ukuran_ml'] ?> ml × <?= (int)$i['jumlah'] ?></span><span><?= h(rupiah($i['harga_satuan'] * $i['jumlah'])) ?></span></li>
         <?php endforeach; ?>
       </ul>
+      <?php if ($o['status_pesanan'] !== 'dibatalkan'): $steps = ['menunggu_pembayaran'=>'Pesanan dibuat','diproses'=>'Pembayaran dikonfirmasi','dikirim'=>'Dalam pengiriman','selesai'=>'Pesanan selesai']; $keys=array_keys($steps); $current=array_search($o['status_pesanan'],$keys,true); ?>
+      <div class="order-progress"><div class="progress-title">Lacak pesanan</div><div class="progress-steps">
+       <?php foreach($steps as $key=>$label): $idx=array_search($key,$keys,true); ?><div class="progress-step <?= $idx <= $current ? 'done' : '' ?>"><span class="progress-dot"></span><small><?= h($label) ?></small></div><?php endforeach; ?>
+      </div></div>
+      <?php else: ?><p class="order-cancelled">Pesanan ini dibatalkan.</p><?php endif; ?>
       <p class="order-total">Total <b><?= h(rupiah($o['total_harga'])) ?></b> · <?= h($o['metode'] ?? '-') ?> (<?= h($o['status_bayar'] ?? '-') ?>)</p>
       <div class="order-actions">
         <?php if ($o['status_pesanan'] === 'menunggu_pembayaran'): ?>

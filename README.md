@@ -11,11 +11,11 @@ Frontend toko parfum yang sekarang tersambung ke database MySQL (`atea_parfums`)
 ## Cara menjalankan (XAMPP, Windows)
 1. Buka **XAMPP Control Panel**, klik **Start** pada **Apache** dan **MySQL**.
 2. Buka `http://localhost/phpmyadmin` → tab **Import** → pilih `database/atea_parfums.sql` → **Go**.
-3. Salin seluruh folder `atea_parfums_store` ke `C:\xampp\htdocs\`.
-4. Buka `http://localhost/atea_parfums_store/` di browser.
-5. Buat akun admin: buka `http://localhost/atea_parfums_store/setup_admin.php`, isi nama/email/password.
+3. Salin folder `project_parfum-main` ke `C:\xampp\htdocs\`.
+4. Buka `http://localhost/project_parfum-main/` di browser.
+5. Buat akun admin pertama: buka `http://localhost/project_parfum-main/setup_admin.php`, isi nama/email/password.
    **Setelah itu hapus file `setup_admin.php`.** (Halaman ini otomatis menolak kalau admin sudah ada.)
-6. Login admin lalu buka **Panel Admin** (menu ikon akun) untuk kelola pesanan, harga, dan stok.
+6. Admin dan customer menggunakan halaman login yang sama melalui ikon akun di kanan atas. Setelah login, role `admin` otomatis diarahkan ke Dashboard AdminLTE; role `customer` tetap ke website.
 
 Kebutuhan: PHP 8.1 atau lebih baru (XAMPP versi terbaru sudah memenuhi).
 
@@ -28,8 +28,8 @@ Salin `config.example.php` menjadi `config.local.php`, lalu isi data aslimu di s
 - `login.php`, `register.php`, `logout.php`: akun pelanggan (password di-hash dengan `password_hash`)
 - `checkout.php`, `order_success.php`, `orders.php`: checkout, instruksi bayar, riwayat & pembatalan pesanan
 - `api/cart.php`: keranjang (tabel `carts`, `cart_items`); `api/review.php`: review (tabel `reviews`)
-- `admin/index.php`: kelola pesanan & konfirmasi pembayaran; `admin/products.php`: edit deskripsi, harga, stok, status
-- `includes/`: koneksi database, helper, katalog, fungsi keranjang & pesanan
+- `admin/dashboard.php`: ringkasan toko; `admin/index.php`: kelola pesanan & konfirmasi pembayaran; `admin/products.php`: edit deskripsi, harga, stok, status; `admin/customers.php`: daftar pelanggan
+- `includes/`: koneksi database, helper, katalog, fungsi keranjang & pesanan; layout admin menggunakan AdminLTE 4
 - `config.example.php`: contoh pengaturan (ikut GitHub); `config.local.php`: pengaturan asli (tidak ikut GitHub); `config.php`: pemuat
 - `database/atea_parfums.sql`: skema + data awal
 

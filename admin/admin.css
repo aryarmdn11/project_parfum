@@ -1,0 +1,30 @@
+/* ATEA Parfums — AdminLTE 4 visual identity */
+:root{--atea-wine:#651f35;--atea-wine-dark:#351622;--atea-gold:#c5a46d;--atea-ink:#29232a;--atea-muted:#817983}
+body{font-family:"DM Sans",sans-serif;color:var(--atea-ink)}
+.app-header{border-bottom:1px solid #eee5e7;min-height:64px}
+.app-sidebar{background:linear-gradient(180deg,#28141e 0%,#351b29 100%)!important}
+.sidebar-brand{border-bottom:1px solid rgba(255,255,255,.09);padding:17px 18px}
+.brand-link{display:flex;align-items:center;gap:11px;color:#fff;text-decoration:none}.brand-link:hover{color:#fff}
+.brand-mark{width:38px;height:38px;border-radius:12px;background:var(--atea-gold);color:#351b29;display:grid;place-items:center;font:700 23px "Playfair Display",serif}
+.brand-text{font:700 16px "Playfair Display",serif;letter-spacing:2px}.brand-text small{display:block;font:500 9px "DM Sans",sans-serif;letter-spacing:3px;color:#d6bd9a;margin-top:1px}
+.admin-profile{display:flex;align-items:center;gap:11px;padding:20px 17px 16px;color:#fff}.admin-avatar{width:38px;height:38px;border-radius:50%;background:var(--atea-gold);color:#351b29;display:grid;place-items:center;font-weight:700}
+.admin-profile strong,.admin-profile small{display:block}.admin-profile strong{font-size:13px}.admin-profile small{color:#cbbbc2;font-size:11px;margin-top:2px}
+.sidebar-menu .nav-header{color:#ad929e;font-size:10px;letter-spacing:1.5px;padding:14px 18px 7px}
+.sidebar-menu .nav-link{margin:2px 10px;border-radius:8px;color:#e8dfe3;padding:11px 13px}.sidebar-menu .nav-link p{font-size:13px;font-weight:500}.sidebar-menu .nav-link .nav-icon{font-size:16px;margin-right:9px}
+.sidebar-menu .nav-link.active,.sidebar-menu .nav-link:hover{background:#754055;color:#fff}
+.app-content-header{padding:23px 0 12px}.admin-eyebrow{font-size:10px;letter-spacing:1.8px;color:#9b7c87;font-weight:700;margin-bottom:5px}
+.app-content-header h3{font:700 25px "Playfair Display",serif;color:#3b202c}.admin-date{font-size:12px;color:#887d83;background:#fff;border:1px solid #eee5e7;border-radius:30px;padding:8px 13px}
+.app-content{padding-bottom:35px}.admin-stat{border:0;border-radius:13px;box-shadow:0 4px 18px rgba(52,25,38,.05);overflow:hidden;min-height:126px}
+.admin-stat .inner{padding:19px 20px}.admin-stat h3{font-size:27px;font-weight:700;margin:5px 0}.admin-stat p{font-size:12px;color:#817983;margin:0}.admin-stat .icon{top:20px;right:18px;color:rgba(101,31,53,.13)}.admin-stat .icon i{font-size:39px}.admin-stat .revenue-value{font-size:20px}
+.admin-card{border:1px solid #eee7e9;border-radius:13px;box-shadow:0 4px 18px rgba(52,25,38,.04);overflow:hidden}.admin-card>.card-header{background:#fff;border-bottom:1px solid #f0e9eb;padding:15px 18px}.admin-card .card-title{font-weight:700;font-size:14px;color:#422534}.admin-card .card-body{padding:18px}
+.panel{background:#fff;border:1px solid #eee7e9;border-radius:13px;padding:20px;margin-bottom:18px;box-shadow:0 4px 18px rgba(52,25,38,.04)}
+.stat-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:20px}.stat{background:#fff;border:1px solid #eee7e9;border-radius:12px;padding:17px}.stat span{display:block;color:#817983;font-size:12px}.stat b{display:block;font-size:22px;margin-top:7px;color:#482536}
+.filter-row{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0}.filter-row a{padding:7px 12px;border:1px solid #eadfe3;border-radius:20px;color:#6d5360;text-decoration:none;font-size:12px}.filter-row a.active,.filter-row a:hover{background:var(--atea-wine);border-color:var(--atea-wine);color:white}
+.admin-order{padding:18px;margin-bottom:14px}.order-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.order-items{margin:14px 0;padding-left:20px}.order-items li{padding:4px 0;display:flex;justify-content:space-between;gap:15px;font-size:13px}.order-total{border-top:1px solid #eee;padding-top:12px;font-size:13px}
+.order-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.inline-form{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.btn-sm{border:0;border-radius:7px;padding:7px 11px;background:var(--atea-wine);color:white;font-size:12px}.btn-sm.ok{background:#277a58}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}.tbl th,.tbl td{padding:10px;border-bottom:1px solid #eee;text-align:left}.tbl th{color:#75636b;background:#faf7f8}.tbl input,.tbl select,.prod-form textarea,.inline-form select{border:1px solid #e5dce0;border-radius:6px;padding:6px 8px;max-width:150px}.prod-form textarea{width:100%;max-width:none;margin:8px 0}
+.muted{color:#8b8086}.small{font-size:12px}.badge{border-radius:20px;padding:6px 9px;font-size:11px}
+.badge-menunggu_pembayaran{background:#fff1d6;color:#94630d}.badge-diproses{background:#e8edff;color:#435aa0}.badge-dikirim{background:#e5f3ff;color:#28719c}.badge-selesai{background:#e1f5e9;color:#27734b}.badge-dibatalkan{background:#fbe6e8;color:#a33e4b}
+.admin-table{font-size:13px}.admin-table thead th{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:#86777e;background:#faf7f8;border-bottom:0}.admin-table td{vertical-align:middle}
+@media(max-width:767px){.stat-row{grid-template-columns:repeat(2,minmax(0,1fr))}.order-head{display:block}.order-head .badge{display:inline-block;margin-top:9px}.order-items li{font-size:12px}.tbl{min-width:650px}.panel{overflow-x:auto;padding:14px}}

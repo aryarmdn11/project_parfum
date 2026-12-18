@@ -134,7 +134,7 @@ function renderSize(){
  $("sizeOptions").innerHTML=p.variants.map(x=>`<button type="button" role="radio" aria-checked="${x.id===v.id}" class="size-btn ${x.id===v.id?"active":""}" data-id="${x.id}" ${x.stock<1?"disabled":""}><b>${x.size} ML</b><span>${x.stock<1?"Habis":rupiah(x.price)}</span></button>`).join("");
  $("detailPrice").textContent=rupiah(v.price);
  $("stockNote").textContent = v.stock<1 ? "Stok habis." : (v.stock<=5 ? `Sisa ${v.stock} item.` : "");
- $("addToBag").disabled = v.stock<1;
+ $("addToBag").disabled = v.stock<1; $("buyNow").disabled = v.stock<1;
 }
 $("sizeOptions").addEventListener("click",e=>{
  const b=e.target.closest(".size-btn"); if(!b||b.disabled) return;
@@ -149,6 +149,10 @@ async function loadReviews(p){
  const d = await api("api/review.php?produk="+p.id);
  if(activeProduct!==p) return;
  list.innerHTML = (d.reviews&&d.reviews.length) ? d.reviews.map(r=>`<div class="review"><b>${esc(r.name)}</b> <span class="stars">${stars(r.rating)}</span> <small>${esc(r.date)}</small>${r.text?`<p>${esc(r.text)}</p>`:""}</div>`).join("") : '<p class="muted">Jadilah yang pertama menulis review.</p>';
+ const canReview=!!d.can_review;
+ $("reviewForm").hidden=!canReview;
+ $("reviewLogin").hidden=!!A.user && canReview;
+ if(A.user && !canReview){ $("reviewLogin").hidden=false; $("reviewLogin").textContent="Review dapat diberikan setelah pesanan produk ini berstatus Selesai."; }
  if(d.mine){ $("reviewRating").value=d.mine.rating; $("reviewText").value=d.mine.komentar||""; }
 }
 function openProduct(id){
@@ -166,7 +170,7 @@ function openProduct(id){
   image.src=btn.dataset.src;
   document.querySelectorAll(".detail-thumb").forEach(b=>b.classList.toggle("active",b===btn));
  }));
- $("reviewForm").hidden=!A.user; $("reviewLogin").hidden=!!A.user;
+ $("reviewForm").hidden=true; $("reviewLogin").hidden=!A.user; $("reviewLogin").textContent=A.user?"Review dapat diberikan setelah pesanan produk ini berstatus Selesai.":"Login untuk menulis review setelah pesanan selesai.";
  $("reviewForm").reset(); loadReviews(p);
  modal.classList.add("open"); modal.setAttribute("aria-hidden","false"); document.body.style.overflow="hidden";
  modal.querySelector(".product-detail").scrollTop=0;
@@ -178,6 +182,11 @@ $("addToBag").addEventListener("click",async()=>{
  const ok = await cartAction({action:"add",variant:activeVariant.id,qty:1});
  btn.disabled=false;
  if(ok){ closeProduct(); openCart(); }
+});
+$("buyNow").addEventListener("click",()=>{
+ if(!A.user){ showToast("Login dulu untuk membeli."); setTimeout(()=>location.href=A.loginUrl,700); return; }
+ if(!activeVariant || activeVariant.stock<1){ showToast("Stok produk habis."); return; }
+ location.href=A.base+"checkout.php?buy_now="+activeVariant.id;
 });
 $("reviewForm").addEventListener("submit",async e=>{
  e.preventDefault();

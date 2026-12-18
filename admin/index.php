@@ -60,7 +60,6 @@ $stat = $pdo->query("SELECT
 $title = 'Pesanan';
 require __DIR__ . '/../includes/admin_header.php';
 ?>
-<h1>Pesanan</h1>
 <div class="stat-row">
   <div class="stat"><span>Total pesanan</span><b><?= (int)$stat['total_order'] ?></b></div>
   <div class="stat"><span>Menunggu pembayaran</span><b><?= (int)$stat['menunggu'] ?></b></div>
@@ -99,4 +98,4 @@ require __DIR__ . '/../includes/admin_header.php';
   <?php endif; ?>
 </div>
 <?php endforeach; ?>
-</main></body></html>
+<?php require __DIR__ . '/../includes/admin_footer.php'; ?>

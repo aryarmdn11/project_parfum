@@ -6,7 +6,11 @@ $user = require_login();
 $uid = (int)$user['id_user'];
 $methods = array_keys(PAYMENT_INSTRUCTIONS);
 
-$items = cart_items($uid);
+$buyVariant = (int)($_POST['buy_now_variant'] ?? $_GET['buy_now'] ?? 0);
+if ($buyVariant) {
+    $q = db()->prepare("SELECT v.id_variant,1 AS jumlah,v.ukuran_ml,v.harga,v.stok,v.status_variant,p.nama_produk,p.konsentrasi,p.gambar,p.status_produk FROM produk_variants v JOIN produk p ON p.id_produk=v.id_produk WHERE v.id_variant=? AND v.status_variant='aktif' AND p.status_produk='aktif'");
+    $q->execute([$buyVariant]); $items = $q->fetchAll();
+} else { $items = cart_items($uid); }
 if (!$items) { flash('info', 'Keranjang kamu masih kosong.'); redirect(url('lineup.php')); }
 $total = 0;
 foreach ($items as $r) $total += (float)$r['harga'] * (int)$r['jumlah'];
@@ -25,7 +29,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!$errors) {
         $alamat = "{$old['penerima']} ({$old['telepon']})\n{$old['alamat']}\n{$old['kota']} {$old['kode_pos']}";
         try {
-            $oid = place_order($uid, $alamat, $old['metode']);
+            $oid = place_order($uid, $alamat, $old['metode'], $buyVariant ?: null);
             flash('ok', 'Pesanan berhasil dibuat. Silakan selesaikan pembayaran.');
             redirect(url('order_success.php?id=' . $oid));
         } catch (RuntimeException $e) {
@@ -43,7 +47,7 @@ require __DIR__ . '/includes/header.php';
   <?php foreach ($errors as $e): ?><div class="form-error"><?= h($e) ?></div><?php endforeach; ?>
   <div class="checkout-grid">
     <form method="post" class="panel-form" novalidate>
-      <?= csrf_field() ?>
+      <?= csrf_field() ?><input type="hidden" name="buy_now_variant" value="<?= (int)$buyVariant ?>">
       <h2>Pengiriman</h2>
       <label>Nama penerima<input type="text" name="penerima" required value="<?= h($old['penerima']) ?>"></label>
       <label>No. telepon penerima<input type="tel" name="telepon" required value="<?= h($old['telepon']) ?>"></label>
@@ -71,7 +75,7 @@ require __DIR__ . '/includes/header.php';
         </div>
       <?php endforeach; ?>
       <div class="sum-total"><span>Total</span><strong><?= h(rupiah($total)) ?></strong></div>
-      <a class="text-link" href="<?= h(url('lineup.php?cart=1')) ?>">UBAH KERANJANG <span>↗</span></a>
+      <a class="text-link" href="<?= h(url('lineup.php?cart=1')) ?>">KEMBALI KE TOKO <span>↗</span></a>
     </aside>
   </div>
 </main>
