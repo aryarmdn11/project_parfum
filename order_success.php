@@ -1,6 +1,11 @@
 <?php
 require __DIR__ . '/includes/bootstrap.php';
+require __DIR__ . '/includes/cart.php';
+
 $user = require_login();
+
+expire_unpaid_orders();
+
 $oid = (int)($_GET['id'] ?? 0);
 $st = db()->prepare('SELECT * FROM orders WHERE id_order = ? AND id_user = ?');
 $st->execute([$oid, $user['id_user']]);
@@ -21,7 +26,27 @@ require __DIR__ . '/includes/header.php';
   <h1 class="page-h1">Pesanan <em>#<?= (int)$oid ?></em></h1>
   <div class="panel">
     <p>Nomor referensi pembayaran: <b><?= h($pay['nomor_referensi'] ?? '-') ?></b></p>
-    <p>Total yang harus dibayar: <b><?= h(rupiah($order['total_harga'])) ?></b> via <b><?= h($pay['metode_pembayaran'] ?? '-') ?></b></p>
+    <?php if (
+    $order['status_pesanan'] === 'menunggu_pembayaran'
+    && ($pay['status_pembayaran'] ?? '') === 'pending'
+): ?>
+  <?php $deadline = order_payment_deadline($order['tanggal_pesanan']); ?>
+
+  <p class="notice">
+    Batas pembayaran pesanan ini adalah
+    <b><?= h(date('d-m-Y H:i', strtotime($deadline))) ?> WIB</b>.
+    Jika pembayaran tidak diselesaikan sampai batas waktu tersebut,
+    pesanan akan dibatalkan secara otomatis.
+  </p>
+
+<?php elseif ($order['status_pesanan'] === 'dibatalkan'): ?>
+
+  <p class="notice">
+    Pesanan ini telah dibatalkan karena melewati batas waktu pembayaran.
+    Silakan buat pesanan baru jika masih ingin membeli produk.
+  </p>
+
+<?php endif; ?>
     <?php if ($instr): ?><p class="notice"><?= h($instr) ?></p><?php endif; ?>
     <?php if (WHATSAPP_NUMBER): ?>
       <?php $wa = 'Halo ATEA Parfums, saya sudah membuat pesanan ' . ($pay['nomor_referensi'] ?? '#' . $oid) . ' sebesar ' . rupiah($order['total_harga']) . '. Berikut bukti pembayarannya.'; ?>

@@ -1,7 +1,11 @@
 <?php
 require __DIR__ . '/includes/bootstrap.php';
 require __DIR__ . '/includes/cart.php';
+
 $user = require_login();
+
+expire_unpaid_orders();
+
 $uid = (int)$user['id_user'];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -52,7 +56,26 @@ require __DIR__ . '/includes/header.php';
        <?php foreach($steps as $key=>$label): $idx=array_search($key,$keys,true); ?><div class="progress-step <?= $idx <= $current ? 'done' : '' ?>"><span class="progress-dot"></span><small><?= h($label) ?></small></div><?php endforeach; ?>
       </div></div>
       <?php else: ?><p class="order-cancelled">Pesanan ini dibatalkan.</p><?php endif; ?>
-      <p class="order-total">Total <b><?= h(rupiah($o['total_harga'])) ?></b> · <?= h($o['metode'] ?? '-') ?> (<?= h($o['status_bayar'] ?? '-') ?>)</p>
+      <p class="order-total">
+  Total <b><?= h(rupiah($o['total_harga'])) ?></b>
+  · <?= h($o['metode'] ?? '-') ?>
+  (<?= h($o['status_bayar'] ?? '-') ?>)
+</p>
+
+<?php if (
+    $o['status_pesanan'] === 'menunggu_pembayaran'
+    && ($o['status_bayar'] ?? '') === 'pending'
+): ?>
+  <?php $deadline = order_payment_deadline($o['tanggal_pesanan']); ?>
+  <p class="muted small">
+    Batas pembayaran:
+    <b><?= h(date('d-m-Y H:i', strtotime($deadline))) ?> WIB</b>
+  </p>
+<?php elseif ($o['status_pesanan'] === 'dibatalkan' && ($o['status_bayar'] ?? '') === 'gagal'): ?>
+  <p class="order-cancelled">
+    Pesanan dibatalkan karena pembayaran melewati batas waktu.
+  </p>
+<?php endif; ?>
       <div class="order-actions">
         <?php if ($o['status_pesanan'] === 'menunggu_pembayaran'): ?>
           <a class="outline-link" href="<?= h(url('order_success.php?id=' . (int)$o['id_order'])) ?>">CARA BAYAR <span>↗</span></a>

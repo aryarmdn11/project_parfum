@@ -3,6 +3,8 @@ require __DIR__ . '/../includes/bootstrap.php';
 require __DIR__ . '/../includes/cart.php';
 require_admin();
 
+expire_unpaid_orders();
+
 $pdo = db();
 
 /**

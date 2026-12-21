@@ -105,3 +105,69 @@ function cancel_order(int $oid, ?int $uid = null): bool {
         throw $e;
     }
 }
+
+/**
+ * Mengambil batas waktu pembayaran berdasarkan waktu pembuatan pesanan.
+ */
+function order_payment_deadline(string $tanggalPesanan): string {
+    $hours = defined('ORDER_EXPIRE_HOURS')
+        ? max(1, (int) ORDER_EXPIRE_HOURS)
+        : 24;
+
+    $timestamp = strtotime($tanggalPesanan);
+
+    if ($timestamp === false) {
+        throw new RuntimeException('Tanggal pesanan tidak valid.');
+    }
+
+    return date('Y-m-d H:i:s', $timestamp + ($hours * 3600));
+}
+
+/**
+ * Membatalkan pesanan yang melewati batas pembayaran.
+ *
+ * Maksimal 50 pesanan per pemanggilan agar halaman tetap ringan.
+ * cancel_order() menangani penguncian transaksi, pengembalian stok,
+ * dan perubahan status pembayaran menjadi gagal.
+ *
+ * Mengembalikan jumlah pesanan yang berhasil dibatalkan.
+ */
+function expire_unpaid_orders(): int {
+    $pdo = db();
+
+    $hours = defined('ORDER_EXPIRE_HOURS')
+        ? max(1, (int) ORDER_EXPIRE_HOURS)
+        : 24;
+
+    $cutoff = date('Y-m-d H:i:s', time() - ($hours * 3600));
+
+    $st = $pdo->prepare(
+        "SELECT id_order
+         FROM orders
+         WHERE status_pesanan = 'menunggu_pembayaran'
+           AND tanggal_pesanan <= ?
+         ORDER BY tanggal_pesanan ASC
+         LIMIT 50"
+    );
+
+    $st->execute([$cutoff]);
+
+    $orderIds = $st->fetchAll(PDO::FETCH_COLUMN);
+
+    $expired = 0;
+
+    foreach ($orderIds as $oid) {
+        try {
+            if (cancel_order((int) $oid, null)) {
+                $expired++;
+            }
+        } catch (Throwable $e) {
+            error_log(
+                '[ATEA] Gagal auto-cancel pesanan #' .
+                (int) $oid . ': ' . $e->getMessage()
+            );
+        }
+    }
+
+    return $expired;
+}
