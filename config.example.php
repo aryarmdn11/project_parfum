@@ -9,7 +9,7 @@
 
 // Koneksi database (default XAMPP: user root, password kosong)
 const DB_HOST = 'localhost';
-const DB_NAME = 'atea_parfums';
+const DB_NAME = 'atea_parfums_recovery';
 const DB_USER = 'root';
 const DB_PASS = '';
 

@@ -2,8 +2,8 @@
 -- version 5.2.1
 -- https://www.phpmyadmin.net/
 --
--- Host: localhost:3306
--- Generation Time: Nov 10, 2026 at 10:24 AM
+-- Host: 127.0.0.1
+-- Generation Time: Dec 21, 2026 at 08:14 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -54,6 +54,13 @@ CREATE TABLE `carts` (
   `created_at` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+--
+-- Dumping data for table `carts`
+--
+
+INSERT INTO `carts` (`id_cart`, `id_user`, `created_at`) VALUES
+(1, 2, '2026-12-18 15:11:34');
+
 -- --------------------------------------------------------
 
 --
@@ -65,7 +72,7 @@ CREATE TABLE `cart_items` (
   `id_cart` int(10) UNSIGNED NOT NULL,
   `id_variant` int(10) UNSIGNED NOT NULL,
   `jumlah` int(10) UNSIGNED NOT NULL DEFAULT 1
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
 
@@ -165,6 +172,17 @@ CREATE TABLE `orders` (
   `created_at` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+--
+-- Dumping data for table `orders`
+--
+
+INSERT INTO `orders` (`id_order`, `id_user`, `tanggal_pesanan`, `total_harga`, `alamat_pengiriman`, `status_pesanan`, `created_at`) VALUES
+(1, 2, '2026-12-18 15:12:21', 239000.00, 'udin (08121212112)\nuca universitas uca\ntangerang 12231', 'dibatalkan', '2026-12-18 15:12:21'),
+(2, 2, '2026-12-18 16:55:28', 229000.00, 'udin (0888888888888)\ncibogo wetan\ntangerang 08818', 'dibatalkan', '2026-12-18 16:55:28'),
+(3, 2, '2026-12-18 17:04:13', 239000.00, 'udin (088888888)\ncibogo wetaan\ntangerang 08818', 'dibatalkan', '2026-12-18 17:04:13'),
+(4, 2, '2026-12-18 17:23:14', 249000.00, 'udin (0888888888888888)\ncibogo kulon\njakarta 02929', 'menunggu_pembayaran', '2026-12-18 17:23:14'),
+(5, 2, '2026-12-18 17:38:20', 229000.00, 'udin (0888888888888888)\ncibogo wetan\njakarta 08818', 'selesai', '2026-12-18 17:38:20');
+
 -- --------------------------------------------------------
 
 --
@@ -178,7 +196,18 @@ CREATE TABLE `order_items` (
   `jumlah` int(10) UNSIGNED NOT NULL,
   `harga_satuan` decimal(12,2) NOT NULL,
   `subtotal` decimal(12,2) NOT NULL
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `order_items`
+--
+
+INSERT INTO `order_items` (`id_order_item`, `id_order`, `id_variant`, `jumlah`, `harga_satuan`, `subtotal`) VALUES
+(1, 1, 18, 1, 239000.00, 239000.00),
+(2, 2, 4, 1, 229000.00, 229000.00),
+(3, 3, 8, 1, 239000.00, 239000.00),
+(4, 4, 20, 1, 249000.00, 249000.00),
+(5, 5, 4, 1, 229000.00, 229000.00);
 
 -- --------------------------------------------------------
 
@@ -195,6 +224,17 @@ CREATE TABLE `payments` (
   `status_pembayaran` enum('pending','berhasil','gagal','refund') NOT NULL DEFAULT 'pending',
   `nomor_referensi` varchar(100) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `payments`
+--
+
+INSERT INTO `payments` (`id_payment`, `id_order`, `metode_pembayaran`, `tanggal_pembayaran`, `jumlah_pembayaran`, `status_pembayaran`, `nomor_referensi`) VALUES
+(1, 1, 'Transfer Bank', NULL, 239000.00, 'gagal', 'ATEA-20261218-00001'),
+(2, 2, 'Transfer Bank', NULL, 229000.00, 'gagal', 'ATEA-20261218-00002'),
+(3, 3, 'Transfer Bank', '2026-12-18 17:16:07', 239000.00, 'refund', 'ATEA-20261218-00003'),
+(4, 4, 'Transfer Bank', NULL, 249000.00, 'pending', 'ATEA-20261218-00004'),
+(5, 5, 'Transfer Bank', '2026-12-18 17:42:27', 229000.00, 'berhasil', 'ATEA-20261218-00005');
 
 -- --------------------------------------------------------
 
@@ -329,7 +369,7 @@ CREATE TABLE `produk_variants` (
   `stok` int(10) UNSIGNED NOT NULL DEFAULT 0,
   `status_variant` enum('aktif','nonaktif') NOT NULL DEFAULT 'aktif',
   `created_at` datetime NOT NULL DEFAULT current_timestamp()
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `produk_variants`
@@ -337,9 +377,9 @@ CREATE TABLE `produk_variants` (
 
 INSERT INTO `produk_variants` (`id_variant`, `id_produk`, `sku`, `ukuran_ml`, `harga_normal`, `harga`, `stok`, `status_variant`, `created_at`) VALUES
 (1, 1, 'ATEA-AUR-50', 50, 249000.00, 199000.00, 50, 'aktif', '2026-10-20 20:25:15'),
-(2, 1, 'ATEA-AUR-100', 100, 299000.00, 249000.00, 50, 'aktif', '2026-10-20 20:25:15'),
+(2, 1, 'ATEA-AUR-100', 100, 299000.00, 240000.00, 50, 'aktif', '2026-10-20 20:25:15'),
 (3, 2, 'ATEA-ZAF-50', 50, 229000.00, 189000.00, 50, 'aktif', '2026-10-20 20:25:15'),
-(4, 2, 'ATEA-ZAF-100', 100, 279000.00, 229000.00, 50, 'aktif', '2026-10-20 20:25:15'),
+(4, 2, 'ATEA-ZAF-100', 100, 279000.00, 229000.00, 49, 'aktif', '2026-10-20 20:25:15'),
 (5, 3, 'ATEA-NOC-50', 50, 259000.00, 209000.00, 50, 'aktif', '2026-10-20 20:25:15'),
 (6, 3, 'ATEA-NOC-100', 100, 299000.00, 249000.00, 50, 'aktif', '2026-10-20 20:25:15'),
 (7, 4, 'ATEA-VEL-50', 50, 239000.00, 199000.00, 50, 'aktif', '2026-10-20 20:25:15'),
@@ -355,7 +395,7 @@ INSERT INTO `produk_variants` (`id_variant`, `id_produk`, `sku`, `ukuran_ml`, `h
 (17, 9, 'ATEA-VEY-50', 50, 239000.00, 199000.00, 50, 'aktif', '2026-10-20 20:25:15'),
 (18, 9, 'ATEA-VEY-100', 100, 289000.00, 239000.00, 50, 'aktif', '2026-10-20 20:25:15'),
 (19, 10, 'ATEA-LUM-50', 50, 259000.00, 209000.00, 50, 'aktif', '2026-10-20 20:25:15'),
-(20, 10, 'ATEA-LUM-100', 100, 299000.00, 249000.00, 50, 'aktif', '2026-10-20 20:25:15');
+(20, 10, 'ATEA-LUM-100', 100, 299000.00, 249000.00, 49, 'aktif', '2026-10-20 20:25:15');
 
 -- --------------------------------------------------------
 
@@ -370,7 +410,16 @@ CREATE TABLE `reviews` (
   `rating` tinyint(3) UNSIGNED NOT NULL,
   `komentar` text DEFAULT NULL,
   `tanggal_review` datetime NOT NULL DEFAULT current_timestamp()
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `reviews`
+--
+
+INSERT INTO `reviews` (`id_review`, `id_user`, `id_produk`, `rating`, `komentar`, `tanggal_review`) VALUES
+(1, 2, 1, 4, 'mantap', '2026-12-18 17:20:19'),
+(2, 2, 10, 4, 'mantap', '2026-12-18 17:22:22'),
+(3, 5, 9, 5, 'i love you', '2026-12-18 17:26:28');
 
 -- --------------------------------------------------------
 
@@ -387,6 +436,16 @@ CREATE TABLE `user` (
   `role` enum('customer','admin') NOT NULL DEFAULT 'customer',
   `created_at` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `user`
+--
+
+INSERT INTO `user` (`id_user`, `nama`, `email`, `password`, `no_telepon`, `role`, `created_at`) VALUES
+(2, 'udin', 'udin123@gmail.com', '$2y$10$h7WMqFIv2YWSgIRwiiZ.HOBGTDcPD/vh5Io1bypKTTFQjdPQZ3jn2', NULL, 'customer', '2026-12-18 15:10:53'),
+(3, 'udin', 'andika1212121212@gmail.com', '$2y$10$CiaCzCtZRGEF3rizY9mwu.FEq6sXoMJu2tvwF9fELfM20rQjfHx4q', '08953249161', 'customer', '2026-12-18 15:51:09'),
+(4, 'admin', 'admin123@gmail.com', '$2y$10$IWraodwSYu00n9aAylfpM.vc8fSJ2qdMEVZAwOy8F2uWO2tw3cjBW', NULL, 'admin', '2026-12-18 16:52:34'),
+(5, 'ujang', 'ujang123@gmail.com', '$2y$10$TaOjo3FQXidhZEKSBuXl5eYhL8J9y35eVhb7tPKtXhUr9.OYRH0ne', '08953249161', 'customer', '2026-12-18 17:25:17');
 
 --
 -- Indexes for dumped tables
@@ -502,13 +561,13 @@ ALTER TABLE `brand`
 -- AUTO_INCREMENT for table `carts`
 --
 ALTER TABLE `carts`
-  MODIFY `id_cart` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id_cart` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `cart_items`
 --
 ALTER TABLE `cart_items`
-  MODIFY `id_cart_item` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id_cart_item` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT for table `fragrance_notes`
@@ -526,19 +585,19 @@ ALTER TABLE `kategori`
 -- AUTO_INCREMENT for table `orders`
 --
 ALTER TABLE `orders`
-  MODIFY `id_order` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id_order` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `order_items`
 --
 ALTER TABLE `order_items`
-  MODIFY `id_order_item` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id_order_item` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `payments`
 --
 ALTER TABLE `payments`
-  MODIFY `id_payment` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id_payment` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `produk`
@@ -556,19 +615,19 @@ ALTER TABLE `produk_notes`
 -- AUTO_INCREMENT for table `produk_variants`
 --
 ALTER TABLE `produk_variants`
-  MODIFY `id_variant` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id_variant` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
 
 --
 -- AUTO_INCREMENT for table `reviews`
 --
 ALTER TABLE `reviews`
-  MODIFY `id_review` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id_review` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `user`
 --
 ALTER TABLE `user`
-  MODIFY `id_user` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id_user` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- Constraints for dumped tables
