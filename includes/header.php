@@ -49,7 +49,13 @@ $navItems = [['home', 'index.php', 'Home'], ['lineup', 'lineup.php', 'Lineup'], 
         <a class="icon-btn" href="<?= h(url('login.php')) ?>" aria-label="Login" title="Login"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"></path></svg></a>
       <?php endif; ?>
     </div>
-    <button class="icon-btn bag-button" id="bagButton" aria-label="Buka keranjang" title="Keranjang"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1.2 12H5.2L4 8Z"></path><path d="M8 9V6a4 4 0 0 1 8 0v3"></path></svg><span id="bagCount">0</span></button>
+    <button class="icon-btn bag-button" id="bagButton" aria-label="Buka keranjang" title="Keranjang">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 8h16l-1.2 12H5.2L4 8Z"></path>
+        <path d="M8 9V6a4 4 0 0 1 8 0v3"></path>
+    </svg>
+    <span id="bagCount"></span>
+</button>
   </div>
   <form class="search-panel" id="searchPanel" role="search"><input id="searchInput" type="search" placeholder="Cari nama parfum..." aria-label="Cari nama parfum"><button type="button" id="closeSearch" aria-label="Tutup pencarian">×</button></form>
 </header>

@@ -43,8 +43,13 @@ async function api(path, body){
 // ===== KERANJANG (tersimpan di tabel carts / cart_items) =====
 let cart = {items:[],total:0,count:0};
 function renderCart(){
- $("bagCount").textContent = cart.count; $("bottomBagCount").textContent = cart.count;
- $("bagCount").style.display = cart.count ? "grid" : "none";
+    const bagCount = $("bagCount");
+    const bottomBagCount = $("bottomBagCount");
+
+    bagCount.textContent = cart.count > 0 ? cart.count : "";
+    bagCount.style.display = cart.count > 0 ? "grid" : "none";
+
+    bottomBagCount.textContent = cart.count > 0 ? cart.count : "";
  const body = $("cartBody");
  $("cartFoot").hidden = !(A.user && cart.items.length);
  if(!A.user){
