@@ -27,42 +27,74 @@ if ($signedInUser = current_user()) {
     redirect(login_destination($signedInUser, (string)$next));
 }
 
+
 $error = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_require();
 
     $email = strtolower(trim($_POST['email'] ?? ''));
+    $email = substr($email, 0, 150);
+
     $pass = (string)($_POST['password'] ?? '');
+    $ip = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
 
-    $fails = $_SESSION['login_fail'] ?? [
-        'n' => 0,
-        't' => time()
-    ];
-
-    if (time() - $fails['t'] > 300) {
-        $fails = ['n' => 0, 't' => time()];
+    // Bersihkan maksimal 500 catatan lama secara berkala.
+    // Peluang pembersihan 1 dari 100 request POST.
+    if (random_int(1, 100) === 1) {
+        db()->exec(
+            'DELETE FROM login_attempts
+             WHERE waktu < DATE_SUB(NOW(), INTERVAL 1 DAY)
+             LIMIT 500'
+        );
     }
 
-    if ($fails['n'] >= 5) {
+    $pdo = db();
+
+    // Hitung kegagalan berdasarkan email dalam 5 menit.
+    $emailCheck = $pdo->prepare(
+        'SELECT COUNT(*)
+         FROM login_attempts
+         WHERE email = ?
+           AND waktu >= DATE_SUB(NOW(), INTERVAL 5 MINUTE)'
+    );
+    $emailCheck->execute([$email]);
+    $emailFails = (int)$emailCheck->fetchColumn();
+
+    // Hitung kegagalan berdasarkan IP dalam 5 menit.
+    $ipCheck = $pdo->prepare(
+        'SELECT COUNT(*)
+         FROM login_attempts
+         WHERE ip = ?
+           AND waktu >= DATE_SUB(NOW(), INTERVAL 5 MINUTE)'
+    );
+    $ipCheck->execute([$ip]);
+    $ipFails = (int)$ipCheck->fetchColumn();
+
+    if ($emailFails >= 5 || $ipFails >= 5) {
         $error = 'Terlalu banyak percobaan. Coba lagi dalam beberapa menit.';
     } else {
-        $st = db()->prepare(
-            'SELECT id_user, password FROM `user` WHERE email = ?'
+        $st = $pdo->prepare(
+            'SELECT id_user, password
+             FROM `user`
+             WHERE email = ?'
         );
 
         $st->execute([$email]);
         $row = $st->fetch();
 
-        $hash = $row['password'] ??
-            '$2y$10$usesomesillystringforsalt.invalidinvalidinvalidinvalidinv';
+        // Hash dummy valid agar password_verify tetap dijalankan
+        // meskipun email tidak ditemukan.
+        $dummyHash = '$2y$10$CwkXfHWIZioz63.vd6Zg2eZsjvvGyt1TEMxsKqibxNRoRvpZJQ88K';
 
-        if ($row && password_verify($pass, $hash)) {
-            unset($_SESSION['login_fail']);
+        $hash = $row['password'] ?? $dummyHash;
 
+        $passwordValid = password_verify($pass, $hash);
+
+        if ($row && $passwordValid) {
             login_user((int)$row['id_user']);
 
-            $userQuery = db()->prepare(
+            $userQuery = $pdo->prepare(
                 'SELECT id_user, nama, email, no_telepon, role
                  FROM `user`
                  WHERE id_user = ?'
@@ -74,8 +106,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             redirect(login_destination($signedInUser, (string)$next));
         }
 
-        $fails['n']++;
-        $_SESSION['login_fail'] = $fails;
+        // Catat kegagalan ke database.
+        $insert = $pdo->prepare(
+            'INSERT INTO login_attempts (email, ip, waktu)
+             VALUES (?, ?, NOW())'
+        );
+
+        $insert->execute([$email, $ip]);
 
         $error = 'Email atau password salah.';
     }
