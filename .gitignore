@@ -1,28 +1,57 @@
-# Pengaturan lokal & rahasia (password DB, rekening, nomor WA)
+# ==========================================
+# KONFIGURASI LOKAL & DATA RAHASIA
+# ==========================================
 config.local.php
 .env
 .env.*
 
-# Backup / dump database yang berisi data asli
-database/backup*
+# ==========================================
+# BACKUP & DUMP DATABASE
+# ==========================================
+database/backup/
+database/backups/
 database/*.bak
 database/*dump*.sql
-*.sqlite
+database/*backup*.sql
 
-# Upload & log
+# Backup database di lokasi lain
+*.sqlite
+*.sqlite3
+*.db
+
+# ==========================================
+# FILE UPLOAD PENGGUNA
+# ==========================================
 uploads/
+upload/
+storage/uploads/
+
+# ==========================================
+# LOG
+# ==========================================
 *.log
 error_log
 
-# Arsip hasil download
+# ==========================================
+# ARSIP
+# ==========================================
 *.zip
 *.rar
 *.7z
 
-# Editor & sistem operasi
+# ==========================================
+# EDITOR & SISTEM OPERASI
+# ==========================================
 .vscode/
 .idea/
 *.swp
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# ==========================================
+# FILE SEMENTARA
+# ==========================================
+*.tmp
+*.temp
+*.cache
