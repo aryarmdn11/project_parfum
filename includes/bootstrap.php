@@ -7,7 +7,18 @@ date_default_timezone_set(APP_TIMEZONE);
 
 if (session_status() === PHP_SESSION_NONE) {
     session_name('ATEASESS');
-    session_set_cookie_params(['lifetime' => 0, 'path' => '/', 'httponly' => true, 'samesite' => 'Lax']);
+
+    $isHttps = !empty($_SERVER['HTTPS'])
+        && strtolower((string)$_SERVER['HTTPS']) !== 'off';
+
+    session_set_cookie_params([
+        'lifetime' => 0,
+        'path' => '/',
+        'secure' => $isHttps,
+        'httponly' => true,
+        'samesite' => 'Lax'
+    ]);
+
     session_start();
 }
 
@@ -100,7 +111,92 @@ function require_login(): array {
 }
 function require_admin(): array {
     $u = current_user();
-    if (!$u || $u['role'] !== 'admin') { http_response_code(403); exit('Akses ditolak. Halaman ini khusus admin.'); }
+
+    // Belum login: arahkan ke login dan simpan tujuan halaman admin.
+    if (!$u) {
+        $script = str_replace('\\', '/', $_SERVER['SCRIPT_NAME'] ?? '');
+        $base = BASE;
+
+        $next = str_starts_with($script, $base)
+            ? substr($script, strlen($base))
+            : 'admin/index.php';
+
+        $query = $_SERVER['QUERY_STRING'] ?? '';
+
+        if ($query !== '') {
+            $next .= '?' . $query;
+        }
+
+        flash('info', 'Silakan login terlebih dahulu.');
+
+        redirect(url('login.php?next=' . rawurlencode($next)));
+    }
+
+    // Sudah login tetapi bukan admin.
+    if (($u['role'] ?? '') !== 'admin') {
+        http_response_code(403);
+        header('Content-Type: text/html; charset=utf-8');
+
+        echo '<!DOCTYPE html>
+        <html lang="id">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1">
+            <title>403 - Akses Ditolak</title>
+            <style>
+                * { box-sizing: border-box; }
+                body {
+                    margin: 0;
+                    min-height: 100vh;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    padding: 24px;
+                    background: #f5f5f4;
+                    font-family: Arial, sans-serif;
+                    color: #292524;
+                }
+                .error-card {
+                    width: 100%;
+                    max-width: 440px;
+                    padding: 40px 28px;
+                    background: #fff;
+                    border-radius: 16px;
+                    text-align: center;
+                    box-shadow: 0 8px 30px rgba(0,0,0,.07);
+                }
+                .code {
+                    font-size: 56px;
+                    font-weight: 800;
+                    color: #b45309;
+                    margin: 0 0 12px;
+                }
+                h1 { font-size: 23px; margin-bottom: 12px; }
+                p { color: #78716c; line-height: 1.6; }
+                a {
+                    display: inline-block;
+                    margin-top: 16px;
+                    padding: 12px 20px;
+                    background: #292524;
+                    color: white;
+                    text-decoration: none;
+                    border-radius: 8px;
+                }
+            </style>
+        </head>
+        <body>
+            <main class="error-card">
+                <div class="code">403</div>
+                <h1>Akses Ditolak</h1>
+                <p>Maaf, halaman ini hanya dapat diakses oleh administrator ATEA Parfums.</p>
+                <a href="' . h(url('index.php')) . '">Kembali ke Beranda</a>
+            </main>
+        </body>
+        </html>';
+
+        exit;
+    }
+
     return $u;
 }
 function json_out($data, int $code = 200): never {
