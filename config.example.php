@@ -15,7 +15,7 @@ const DB_PASS = '';
 
 const APP_TIMEZONE = 'Asia/Jakarta';
 // Batas waktu pembayaran pesanan sebelum otomatis dibatalkan.
-const ORDER_EXPIRE_HOURS = 1;
+const ORDER_EXPIRE_HOURS = 24;
 
 // Info pembayaran yang tampil di halaman "Pesanan berhasil". Ganti dengan data toko kamu.
 const PAYMENT_INSTRUCTIONS = [
