@@ -1,0 +1,9 @@
+{
+  "name": "atea/parfums-store",
+  "description": "ATEA Parfums e-commerce website",
+  "type": "project",
+  "require": {
+    "php": ">=8.1",
+    "midtrans/midtrans-php": "^2.6"
+  }
+}

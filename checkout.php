@@ -6,7 +6,7 @@ require __DIR__ . '/includes/cart.php';
 
 $user = require_login();
 $uid = (int)$user['id_user'];
-$methods = array_keys(PAYMENT_INSTRUCTIONS);
+$methods = ['Midtrans Snap'];
 
 $buyVariant = (int)($_POST['buy_now_variant'] ?? $_GET['buy_now'] ?? 0);
 
@@ -71,9 +71,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $errors[] = 'Kode pos harus 5 digit.';
     }
 
-    if (!in_array($old['metode'], $methods, true)) {
-        $errors[] = 'Pilih metode pembayaran.';
-    }
+    $old['metode'] = 'Midtrans Snap';
 
     if (!$errors) {
         $alamat = "{$old['penerima']} ({$old['telepon']})\n"
@@ -84,7 +82,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $oid = place_order(
                 $uid,
                 $alamat,
-                $old['metode'],
+                'Midtrans Snap',
                 $buyVariant ?: null
             );
 
@@ -210,27 +208,16 @@ require __DIR__ . '/includes/header.php';
 
       <h2>Pembayaran</h2>
 
-      <div class="pay-options">
-        <?php foreach ($methods as $m): ?>
-          <label class="pay-opt">
-            <input
-              type="radio"
-              name="metode"
-              value="<?= h($m) ?>"
-              <?= $old['metode'] === $m ? 'checked' : '' ?>
-            >
-            <span><?= h($m) ?></span>
-          </label>
-        <?php endforeach; ?>
+      <div class="panel" style="padding:16px;margin:12px 0">
+        <strong>Midtrans Snap</strong>
+        <p class="muted small">Pembayaran aman melalui halaman Midtrans. Pilihan metode pembayaran akan muncul setelah kamu menekan tombol buat pesanan.</p>
       </div>
 
       <button class="solid-btn dark wide" type="submit">
         BUAT PESANAN · <?= h(rupiah($total)) ?>
       </button>
 
-      <p class="muted small">
-        Ongkos kirim dikonfirmasi admin lewat WhatsApp setelah pesanan dibuat.
-      </p>
+      <p class="muted small">Ongkos kirim: <strong>GRATIS</strong>. Total yang ditagihkan hanya sebesar total produk.</p>
     </form>
 
     <aside class="summary">
@@ -259,8 +246,10 @@ require __DIR__ . '/includes/header.php';
         </div>
       <?php endforeach; ?>
 
+      <div class="sum-row"><span>Ongkos kirim</span><strong>GRATIS</strong></div>
+
       <div class="sum-total">
-        <span>Total</span>
+        <span>Total pembayaran</span>
         <strong><?= h(rupiah($total)) ?></strong>
       </div>
 

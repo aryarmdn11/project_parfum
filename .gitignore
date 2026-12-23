@@ -1,9 +1,11 @@
+
 # ==========================================
 # KONFIGURASI LOKAL & DATA RAHASIA
 # ==========================================
 config.local.php
 .env
 .env.*
+!.env.example
 
 # ==========================================
 # BACKUP & DUMP DATABASE
@@ -14,7 +16,6 @@ database/*.bak
 database/*dump*.sql
 database/*backup*.sql
 
-# Backup database di lokasi lain
 *.sqlite
 *.sqlite3
 *.db
@@ -22,7 +23,9 @@ database/*backup*.sql
 # ==========================================
 # FILE UPLOAD PENGGUNA
 # ==========================================
-uploads/
+uploads/*
+!uploads/.gitkeep
+
 upload/
 storage/uploads/
 
@@ -31,6 +34,7 @@ storage/uploads/
 # ==========================================
 *.log
 error_log
+logs/
 
 # ==========================================
 # ARSIP
@@ -55,3 +59,15 @@ desktop.ini
 *.tmp
 *.temp
 *.cache
+
+# ==========================================
+# COMPOSER DEPENDENCIES
+# ==========================================
+/vendor/
+
+# ==========================================
+# TESTING & CACHE
+# ==========================================
+.phpunit.cache/
+.phpunit.result.cache
+coverage/

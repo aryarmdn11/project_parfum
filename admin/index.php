@@ -125,95 +125,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
     } elseif ($act === 'pay_ok' || $act === 'pay_fail') {
-        try {
-            $pdo->beginTransaction();
-
-            // Kunci pesanan selama proses konfirmasi pembayaran.
-            $cur = $pdo->prepare(
-                'SELECT status_pesanan
-                 FROM orders
-                 WHERE id_order = ?
-                 FOR UPDATE'
-            );
-            $cur->execute([$oid]);
-            $curStatus = $cur->fetchColumn();
-
-            if ($curStatus === false) {
-                $pdo->rollBack();
-                flash('err', 'Pesanan tidak ditemukan.');
-                redirect(url('admin/index.php'));
-            }
-
-            if ($curStatus === 'dibatalkan') {
-                $pdo->rollBack();
-                flash('err', 'Pesanan sudah dibatalkan.');
-                redirect(url('admin/index.php'));
-            }
-
-            // Status pembayaran selalu diperiksa di server, bukan hanya dari UI.
-            $pay = $pdo->prepare(
-                'SELECT id_payment, status_pembayaran
-                 FROM payments
-                 WHERE id_order = ?
-                 ORDER BY id_payment DESC
-                 LIMIT 1
-                 FOR UPDATE'
-            );
-            $pay->execute([$oid]);
-            $payment = $pay->fetch();
-
-            if (!$payment) {
-                $pdo->rollBack();
-                flash('err', 'Data pembayaran pesanan tidak ditemukan.');
-                redirect(url('admin/index.php'));
-            }
-
-            if ($payment['status_pembayaran'] !== 'pending') {
-                $pdo->rollBack();
-                flash('err', 'Pembayaran hanya bisa diproses jika statusnya masih pending.');
-                redirect(url('admin/index.php'));
-            }
-
-            if ($act === 'pay_ok') {
-                $updatePay = $pdo->prepare(
-                    "UPDATE payments
-                     SET status_pembayaran = 'berhasil',
-                         tanggal_pembayaran = ?
-                     WHERE id_payment = ?"
-                );
-                $updatePay->execute([now(), $payment['id_payment']]);
-
-                // Pembayaran berhasil otomatis memproses pesanan yang masih menunggu.
-                if ($curStatus === 'menunggu_pembayaran') {
-                    $updateOrder = $pdo->prepare(
-                        "UPDATE orders
-                         SET status_pesanan = 'diproses'
-                         WHERE id_order = ?"
-                    );
-                    $updateOrder->execute([$oid]);
-                }
-
-                $pdo->commit();
-                flash('ok', "Pembayaran pesanan #$oid berhasil dikonfirmasi.");
-
-            } else {
-                $updatePay = $pdo->prepare(
-                    "UPDATE payments
-                     SET status_pembayaran = 'gagal'
-                     WHERE id_payment = ?"
-                );
-                $updatePay->execute([$payment['id_payment']]);
-
-                $pdo->commit();
-                flash('ok', "Pembayaran pesanan #$oid ditandai gagal.");
-            }
-
-        } catch (Throwable $e) {
-            if ($pdo->inTransaction()) {
-                $pdo->rollBack();
-            }
-            flash('err', 'Gagal memproses pembayaran. Silakan coba lagi.');
-        }
+        flash('err', 'Konfirmasi pembayaran dilakukan otomatis oleh Midtrans.');
 
     } else {
         flash('err', 'Aksi tidak valid.');
@@ -228,7 +140,9 @@ $where = isset($statuses[$filter]) ? 'WHERE o.status_pesanan = ?' : '';
 $st = $pdo->prepare("SELECT o.*, u.nama, u.email, u.no_telepon,
         (SELECT metode_pembayaran FROM payments WHERE id_order = o.id_order ORDER BY id_payment DESC LIMIT 1) AS metode,
         (SELECT status_pembayaran FROM payments WHERE id_order = o.id_order ORDER BY id_payment DESC LIMIT 1) AS status_bayar,
-        (SELECT nomor_referensi FROM payments WHERE id_order = o.id_order ORDER BY id_payment DESC LIMIT 1) AS ref
+        (SELECT nomor_referensi FROM payments WHERE id_order = o.id_order ORDER BY id_payment DESC LIMIT 1) AS ref,
+        (SELECT midtrans_order_id FROM payments WHERE id_order = o.id_order ORDER BY id_payment DESC LIMIT 1) AS midtrans_ref,
+        (SELECT needs_manual_refund FROM payments WHERE id_order = o.id_order ORDER BY id_payment DESC LIMIT 1) AS needs_manual_refund
      FROM orders o JOIN `user` u ON u.id_user = o.id_user $where ORDER BY o.id_order DESC LIMIT 100");
 
 $st->execute($where ? [$filter] : []);
@@ -275,7 +189,7 @@ require __DIR__ . '/../includes/admin_header.php';
       <b>#<?= (int)$o['id_order'] ?></b> · <?= h($o['nama']) ?>
       <small class="muted">(<?= h($o['email']) ?><?= $o['no_telepon'] ? ' · ' . h($o['no_telepon']) : '' ?>)</small>
       <br>
-      <small class="muted"><?= h($o['tanggal_pesanan']) ?> · ref <?= h($o['ref'] ?? '-') ?></small>
+      <small class="muted"><?= h($o['tanggal_pesanan']) ?> · ref <?= h($o['ref'] ?? '-') ?><?php if (!empty($o['midtrans_ref'])): ?> · Midtrans <?= h($o['midtrans_ref']) ?><?php endif; ?></small>
     </div>
     <span class="badge badge-<?= h($o['status_pesanan']) ?>">
       <?= h($statuses[$o['status_pesanan']] ?? $o['status_pesanan']) ?>
@@ -290,6 +204,8 @@ require __DIR__ . '/../includes/admin_header.php';
       </li>
     <?php endforeach; ?>
   </ul>
+
+  <?php if (!empty($o['needs_manual_refund'])): ?><p class="notice">Pembayaran diterima setelah pesanan dibatalkan — perlu refund manual melalui dashboard Midtrans.</p><?php endif; ?>
 
   <p class="order-total">
     Total <b><?= h(rupiah($o['total_harga'])) ?></b> · <?= h($o['metode'] ?? '-') ?>
@@ -326,23 +242,6 @@ require __DIR__ . '/../includes/admin_header.php';
     </form>
     <?php endif; ?>
 
-    <?php if (($o['status_bayar'] ?? '') === 'pending' && $o['status_pesanan'] !== 'dibatalkan'): ?>
-
-    <form method="post" class="inline-form">
-      <?= csrf_field() ?>
-      <input type="hidden" name="id" value="<?= (int)$o['id_order'] ?>">
-      <input type="hidden" name="action" value="pay_ok">
-      <button class="btn-sm ok" type="submit">Konfirmasi pembayaran</button>
-    </form>
-
-    <form method="post" class="inline-form">
-      <?= csrf_field() ?>
-      <input type="hidden" name="id" value="<?= (int)$o['id_order'] ?>">
-      <input type="hidden" name="action" value="pay_fail">
-      <button class="btn-sm" type="submit">Tandai gagal</button>
-    </form>
-
-    <?php endif; ?>
 
   </div>
   <?php endif; ?>

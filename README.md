@@ -64,6 +64,9 @@ Salin file `config.example.php` menjadi `config.local.php`, kemudian sesuaikan k
 - `DB_PASS`
 - Informasi pembayaran
 - `WHATSAPP_NUMBER`
+- `MIDTRANS_IS_PRODUCTION` (gunakan `false` selama Sandbox)
+- `MIDTRANS_SERVER_KEY`, `MIDTRANS_CLIENT_KEY`, `MIDTRANS_SIGNATURE_KEY`
+- `MIDTRANS_EXPIRY_MINUTES`
 
 File `config.local.php` berisi konfigurasi pribadi dan tidak boleh diunggah ke GitHub.
 
@@ -91,8 +94,8 @@ Jika `config.local.php` belum tersedia, website menggunakan konfigurasi default 
 3. Checkout membuat data pada tabel `orders`, `order_items`, dan `payments`.
 4. Harga produk disimpan sebagai snapshot pada saat transaksi.
 5. Stok varian produk dikurangi dalam transaksi checkout.
-6. Admin melakukan konfirmasi pembayaran dan memperbarui status pesanan.
-7. Pesanan yang dibatalkan akan mengembalikan stok sesuai mekanisme pembatalan.
+6. Customer membayar melalui Midtrans Snap. Webhook Midtrans memverifikasi signature dan memperbarui status pembayaran secara otomatis.
+7. Pesanan yang dibatalkan akan mengembalikan stok sesuai mekanisme pembatalan. Pembayaran yang masuk setelah pesanan dibatalkan ditandai untuk refund manual.
 
 ## Cara Sinkron Database Antar Anggota Tim
 
@@ -164,3 +167,17 @@ Setiap anggota menggunakan branch masing-masing:
 - `evan`
 
 Sebelum menggabungkan perubahan ke branch utama, lakukan pemeriksaan kode dan pengujian terlebih dahulu agar perubahan antaranggota tidak saling bertabrakan.
+
+## Integrasi Midtrans Snap (Sandbox)
+
+1. Backup database `atea_parfums`.
+2. Jalankan `database/migrations/003_midtrans_snap.sql` satu kali.
+3. Jalankan `composer require midtrans/midtrans-php` dari root project.
+4. Isi `MIDTRANS_SERVER_KEY`, `MIDTRANS_CLIENT_KEY`, dan `MIDTRANS_SIGNATURE_KEY` pada `config.local.php`. Ambil key dari MAP > Settings > Access Keys dengan environment Sandbox aktif.
+5. Set `MIDTRANS_IS_PRODUCTION = false`.
+6. Pastikan website dapat diakses Midtrans melalui URL HTTPS publik untuk webhook. Untuk localhost, gunakan tunnel HTTPS sementara saat pengujian webhook; jangan memakai alamat localhost sebagai Notification URL.
+7. Atur Payment Notification URL ke `https://domain-kamu/payment/notification.php` di MAP > Settings > Configuration.
+8. Buat pesanan uji. Checkout menggunakan total produk saja karena ongkos kirim gratis. Klik tombol pembayaran dan selesaikan transaksi menggunakan simulator Sandbox.
+9. Pastikan `payments.status_pembayaran` menjadi `berhasil` dan `orders.status_pesanan` menjadi `diproses` setelah webhook diterima.
+
+Jangan pernah mengirim Server Key atau Signature Secret Key melalui chat, screenshot, JavaScript, atau repository. Untuk pindah Production, gunakan API Keys Production yang berbeda dan ubah `MIDTRANS_IS_PRODUCTION` menjadi `true` setelah seluruh tes Sandbox lolos.

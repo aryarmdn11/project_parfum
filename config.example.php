@@ -17,6 +17,14 @@ const APP_TIMEZONE = 'Asia/Jakarta';
 // Batas waktu pembayaran pesanan sebelum otomatis dibatalkan.
 const ORDER_EXPIRE_HOURS = 24;
 
+// Midtrans Snap. Isi nilai Sandbox dari MAP > Settings > Access Keys.
+// Jangan pernah memasukkan Server Key / Signature Secret Key ke JavaScript atau Git.
+const MIDTRANS_IS_PRODUCTION = false;
+const MIDTRANS_SERVER_KEY = '';
+const MIDTRANS_CLIENT_KEY = '';
+const MIDTRANS_SIGNATURE_KEY = '';
+const MIDTRANS_EXPIRY_MINUTES = 1440;
+
 // Info pembayaran yang tampil di halaman "Pesanan berhasil". Ganti dengan data toko kamu.
 const PAYMENT_INSTRUCTIONS = [
     'Transfer Bank' => 'Transfer ke rekening BCA 0000000000 a.n. ATEA Parfums (ganti di config.php), lalu kirim bukti transfer ke WhatsApp admin.',

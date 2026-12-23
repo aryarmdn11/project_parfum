@@ -71,7 +71,7 @@ function place_order(int $uid, string $alamat, string $metode, ?int $buyVariant 
         }
         $ref = 'ATEA-' . date('Ymd') . '-' . str_pad((string)$oid, 5, '0', STR_PAD_LEFT);
         $pdo->prepare("INSERT INTO payments (id_order, metode_pembayaran, tanggal_pembayaran, jumlah_pembayaran, status_pembayaran, nomor_referensi)
-                       VALUES (?, ?, NULL, ?, 'pending', ?)")->execute([$oid, $metode, $total, $ref]);
+                       VALUES (?, 'Midtrans Snap', NULL, ?, 'pending', ?)")->execute([$oid, $total, $ref]);
         if (!$buyVariant) { $cid = cart_id($uid); if ($cid) $pdo->prepare('DELETE FROM cart_items WHERE id_cart = ?')->execute([$cid]); }
         $pdo->commit();
         return $oid;
@@ -97,7 +97,7 @@ function cancel_order(int $oid, ?int $uid = null): bool {
         $its->execute([$oid]);
         $up = $pdo->prepare('UPDATE produk_variants SET stok = stok + ? WHERE id_variant = ?');
         foreach ($its->fetchAll() as $i) $up->execute([$i['jumlah'], $i['id_variant']]);
-        $pdo->prepare("UPDATE payments SET status_pembayaran = CASE WHEN status_pembayaran = 'berhasil' THEN 'refund' ELSE 'gagal' END WHERE id_order = ?")->execute([$oid]);
+        $pdo->prepare("UPDATE payments SET needs_manual_refund = CASE WHEN status_pembayaran = 'berhasil' THEN 1 ELSE needs_manual_refund END, status_pembayaran = CASE WHEN status_pembayaran = 'berhasil' THEN 'berhasil' ELSE 'gagal' END WHERE id_order = ?")->execute([$oid]);
         $pdo->commit();
         return true;
     } catch (Throwable $e) {

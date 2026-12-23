@@ -26,7 +26,7 @@ if (session_status() === PHP_SESSION_NONE) {
 (function () {
     $script = str_replace('\\', '/', $_SERVER['SCRIPT_NAME'] ?? '/index.php');
     $dir = rtrim(dirname($script), '/');
-    $dir = preg_replace('#/(admin|api)$#', '', $dir);
+    $dir = preg_replace('#/(admin|api|payment)$#', '', $dir);
     define('BASE', $dir . '/');
 })();
 
