@@ -1,17 +1,175 @@
+
+/* FONT ATEA PARFUMS */
+
+/* Aileron Regular */
+@font-face {
+    font-family: 'Aileron';
+    src: url('../assets/fonts/aileron-regular.otf') format('opentype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Aileron Bold */
+@font-face {
+    font-family: 'Aileron';
+    src: url('../assets/fonts/aileron-bold.otf') format('opentype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Libre Baskerville */
 /* ATEA Parfums — AdminLTE 4 visual identity */
 :root{--atea-wine:#651f35;--atea-wine-dark:#351622;--atea-gold:#c5a46d;--atea-ink:#29232a;--atea-muted:#817983}
-body{font-family:"DM Sans",sans-serif;color:var(--atea-ink)}
+body {
+    font-family: 'Aileron', sans-serif;
+    color: var(--atea-ink);
+}
+
+/* Judul */
+.app-content-header h3,
+.admin-card .card-title,
+.product-card-heading .card-title {
+    font-family: 'Libre Baskerville', serif;
+    font-weight: 700;
+}
+
+/* Keterangan dan elemen lainnya */
+body button,
+body input,
+body select,
+body textarea {
+    font-family: 'Aileron', sans-serif;
+}
 .app-header{border-bottom:1px solid #eee5e7;min-height:64px}
 .app-sidebar{background:linear-gradient(180deg,#28141e 0%,#351b29 100%)!important}
 .sidebar-brand{border-bottom:1px solid rgba(255,255,255,.09);padding:17px 18px}
 .brand-link{display:flex;align-items:center;gap:11px;color:#fff;text-decoration:none}.brand-link:hover{color:#fff}
 .brand-mark{width:38px;height:38px;border-radius:12px;background:var(--atea-gold);color:#351b29;display:grid;place-items:center;font:700 23px "Playfair Display",serif}
 .brand-text{font:700 16px "Playfair Display",serif;letter-spacing:2px}.brand-text small{display:block;font:500 9px "DM Sans",sans-serif;letter-spacing:3px;color:#d6bd9a;margin-top:1px}
-.admin-profile{display:flex;align-items:center;gap:11px;padding:20px 17px 16px;color:#fff}.admin-avatar{width:38px;height:38px;border-radius:50%;background:var(--atea-gold);color:#351b29;display:grid;place-items:center;font-weight:700}
-.admin-profile strong,.admin-profile small{display:block}.admin-profile strong{font-size:13px}.admin-profile small{color:#cbbbc2;font-size:11px;margin-top:2px}
-.sidebar-menu .nav-header{color:#ad929e;font-size:10px;letter-spacing:1.5px;padding:14px 18px 7px}
-.sidebar-menu .nav-link{margin:2px 10px;border-radius:8px;color:#e8dfe3;padding:11px 13px}.sidebar-menu .nav-link p{font-size:13px;font-weight:500}.sidebar-menu .nav-link .nav-icon{font-size:16px;margin-right:9px}
-.sidebar-menu .nav-link.active,.sidebar-menu .nav-link:hover{background:#754055;color:#fff}
+/* ========================================
+   SIDEBAR ATEA PARFUMS
+======================================== */
+
+/* PROFIL ADMIN */
+.admin-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 10px 4px;
+    padding: 8px 13px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, .05);
+    color: #fff;
+}
+
+.admin-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    border-radius: 50%;
+    background: #B38F6F;
+    color: #651f35;
+    font-size: 21px;
+}
+
+.admin-profile-info {
+    min-width: 0;
+}
+
+.admin-profile-info strong {
+    display: block;
+    overflow: hidden;
+    color: #faf7f8;
+    font-size: 14px;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.admin-profile-info small {
+    display: block;
+    margin-top: 4px;
+    color: #cbbbc2;
+    font-size: 11px;
+}
+
+/* JUDUL BAGIAN SIDEBAR */
+.sidebar-menu .nav-header {
+    padding: 14px 18px 7px;
+    color: #ad929e;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+/* JARAK JUDUL PROFIL DARI LOGO ATEA */
+.sidebar-menu > .nav-header:first-child {
+    margin-top: 8px !important;
+}
+
+/* JARAK MENU UTAMA DARI PROFIL */
+.sidebar-menu .menu-main-header {
+    margin-top: 6px !important;
+    padding-top: 8px;
+}
+
+/* LINK MENU SIDEBAR */
+.sidebar-menu .nav-link {
+    margin: 2px 10px;
+    padding: 11px 13px;
+    border-radius: 8px;
+    color: #e8dfe3;
+}
+
+.sidebar-menu .nav-link p {
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.sidebar-menu .nav-link .nav-icon {
+    margin-right: 9px;
+    font-size: 16px;
+}
+
+.sidebar-menu .nav-link.active,
+.sidebar-menu .nav-link:hover {
+    background: #754055;
+    color: #fff;
+}
+
+/* ========================================
+   PENYESUAIAN PROFIL ADMIN SIDEBAR
+======================================== */
+
+/* Hilangkan background transparan profil */
+.admin-profile,
+.admin-profile:hover {
+    background: transparent !important;
+}
+
+/* Geser isi profil sedikit ke kiri */
+.admin-profile {
+    padding-left: 12px !important;
+    gap: 10px;
+}
+
+/* Perkecil avatar */
+.admin-avatar {
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    font-size: 18px !important;
+}
+
+/* Kapitalisasi nama admin */
+.admin-profile-info strong {
+    text-transform: capitalize;
+}
+
 .app-content-header{padding:23px 0 12px}.admin-eyebrow{font-size:10px;letter-spacing:1.8px;color:#9b7c87;font-weight:700;margin-bottom:5px}
 .app-content-header h3{font:700 25px "Playfair Display",serif;color:#3b202c}.admin-date{font-size:12px;color:#887d83;background:#fff;border:1px solid #eee5e7;border-radius:30px;padding:8px 13px}
 .app-content{padding-bottom:35px}.admin-stat{border:0;border-radius:13px;box-shadow:0 4px 18px rgba(52,25,38,.05);overflow:hidden;min-height:126px}
@@ -28,3 +186,372 @@ body{font-family:"DM Sans",sans-serif;color:var(--atea-ink)}
 .badge-menunggu_pembayaran{background:#fff1d6;color:#94630d}.badge-diproses{background:#e8edff;color:#435aa0}.badge-dikirim{background:#e5f3ff;color:#28719c}.badge-selesai{background:#e1f5e9;color:#27734b}.badge-dibatalkan{background:#fbe6e8;color:#a33e4b}
 .admin-table{font-size:13px}.admin-table thead th{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:#86777e;background:#faf7f8;border-bottom:0}.admin-table td{vertical-align:middle}
 @media(max-width:767px){.stat-row{grid-template-columns:repeat(2,minmax(0,1fr))}.order-head{display:block}.order-head .badge{display:inline-block;margin-top:9px}.order-items li{font-size:12px}.tbl{min-width:650px}.panel{overflow-x:auto;padding:14px}}
+
+/* ========================================
+   ATEA - FINAL LAYOUT PRODUK & STOK
+======================================== */
+
+/* CARD PRODUK */
+#atea-products .admin-card {
+    margin-bottom: 16px !important;
+    border: 1px solid #eee5e7 !important;
+    border-radius: 13px !important;
+    box-shadow: 0 4px 18px rgba(52,25,38,.04) !important;
+    overflow: hidden;
+}
+
+/* HEADER PRODUK */
+#atea-products .product-card-header {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 12px !important;
+    padding: 15px 20px !important;
+    background: #fff !important;
+    border-bottom: 1px solid #eee7e9 !important;
+}
+
+#atea-products .product-card-heading {
+    display: flex !important;
+    align-items: baseline !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    gap: 9px !important;
+    min-width: 0;
+}
+
+#atea-products .product-card-heading .card-title {
+    margin: 0 !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    color: var(--atea-wine-dark) !important;
+    white-space: nowrap;
+}
+
+#atea-products .product-card-heading small {
+    font-size: 13px !important;
+    color: var(--atea-muted) !important;
+    white-space: nowrap;
+}
+
+#atea-products .product-card-header > .badge {
+    margin: 0 !important;
+    flex-shrink: 0;
+    padding: 7px 13px !important;
+    border-radius: 20px !important;
+}
+
+/* BODY CARD */
+#atea-products .admin-card > .card-body {
+    padding: 20px !important;
+}
+
+/* FORM EDIT PRODUK */
+#atea-products .admin-card .card-body > form.row {
+    row-gap: 10px !important;
+}
+
+#atea-products .admin-card .form-control,
+#atea-products .admin-card .form-select {
+    min-height: 42px;
+    font-size: 13px;
+}
+
+/* TOMBOL SIMPAN PERUBAHAN */
+#atea-products .product-save-row {
+    display: flex !important;
+    justify-content: flex-end !important;
+    margin-top: 5px !important;
+    margin-bottom: 17px !important;
+}
+
+#atea-products .product-save-row .btn {
+    width: auto !important;
+    min-width: 0 !important;
+    min-height: 34px !important;
+    padding: 7px 14px !important;
+    border-radius: 7px !important;
+    background: var(--atea-wine) !important;
+    border-color: var(--atea-wine) !important;
+    color: #fff !important;
+    font-size: 12px !important;
+}
+
+/* TABEL VARIAN */
+#atea-products .admin-table {
+    width: 100% !important;
+    table-layout: fixed !important;
+    border-collapse: collapse !important;
+    margin-bottom: 0 !important;
+}
+
+#atea-products .admin-table th:nth-child(1),
+#atea-products .admin-table td:nth-child(1) { width: 16%; }
+
+#atea-products .admin-table th:nth-child(2),
+#atea-products .admin-table td:nth-child(2) { width: 10%; }
+
+#atea-products .admin-table th:nth-child(3),
+#atea-products .admin-table td:nth-child(3) { width: 15%; }
+
+#atea-products .admin-table th:nth-child(4),
+#atea-products .admin-table td:nth-child(4) { width: 15%; }
+
+#atea-products .admin-table th:nth-child(5),
+#atea-products .admin-table td:nth-child(5) { width: 12%; }
+
+#atea-products .admin-table th:nth-child(6),
+#atea-products .admin-table td:nth-child(6) { width: 17%; }
+
+#atea-products .admin-table th:nth-child(7),
+#atea-products .admin-table td:nth-child(7) { width: 15%; }
+
+#atea-products .admin-table thead th {
+    padding: 13px 14px !important;
+    background: #faf7f8 !important;
+    color: #75636c !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    letter-spacing: .4px;
+    white-space: nowrap;
+    border-bottom: 1px solid #eee5e7 !important;
+}
+
+#atea-products .admin-table tbody td {
+    padding: 12px 14px !important;
+    vertical-align: middle !important;
+    border-bottom: 1px solid #f0eaed !important;
+}
+
+#atea-products .admin-table tbody tr:last-child td {
+    border-bottom: 0 !important;
+}
+
+/* INPUT TABEL */
+#atea-products .admin-table td input.form-control {
+    min-height: 42px !important;
+    padding: 7px 10px !important;
+    font-size: 12px !important;
+}
+
+#atea-products .admin-table td select.form-select {
+    width: 165px !important;
+    max-width: 100%;
+    min-height: 42px !important;
+    padding: 7px 10px !important;
+    font-size: 12px !important;
+}
+
+/* KOLOM AKSI */
+#atea-products .admin-table th:last-child {
+    text-align: center !important;
+}
+
+#atea-products .admin-table td:last-child {
+    text-align: center !important;
+}
+
+#atea-products .variant-actions {
+    display: flex !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    gap: 9px !important;
+    padding-left: 30px;
+    white-space: nowrap;
+}
+#atea-products .variant-actions form {
+    margin: 0 !important;
+}
+
+#atea-products .variant-actions .btn {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    min-height: 39px !important;
+    padding: 7px 12px !important;
+    border-radius: 8px !important;
+    background: var(--atea-wine) !important;
+    border: 1px solid var(--atea-wine) !important;
+    color: #fff !important;
+    font-size: 12px !important;
+}
+
+#atea-products .variant-actions .btn:hover {
+    background: var(--atea-wine-dark) !important;
+    border-color: var(--atea-wine-dark) !important;
+}
+
+/* AREA TAMBAH VARIAN */
+#atea-products .product-variant-form {
+    margin-top: 15px !important;
+    padding: 17px 18px !important;
+    border: 1px solid #eee5e7 !important;
+    border-radius: 10px !important;
+    background: #fdfbfc !important;
+}
+
+#atea-products .product-variant-form > strong {
+    display: block;
+    margin-bottom: 15px !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    color: var(--atea-wine-dark) !important;
+}
+
+/* TOMBOL TAMBAH VARIAN */
+#atea-products .product-add-variant-btn {
+    width: auto !important;
+    min-width: 0 !important;
+    min-height: 39px !important;
+    padding: 7px 15px !important;
+    border: 0 !important;
+    border-radius: 8px !important;
+    background: var(--atea-wine) !important;
+    color: #fff !important;
+    font-size: 12px !important;
+    white-space: nowrap;
+}
+
+/* HAPUS / ARSIPKAN */
+#atea-products .product-delete-form {
+    display: flex !important;
+    justify-content: flex-end !important;
+    width: 100%;
+    margin-top: 12px !important;
+    padding: 0 !important;
+}
+
+#atea-products .product-delete-form .btn {
+    width: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: var(--atea-wine) !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+}
+
+/* RESPONSIVE */
+@media (max-width: 767px) {
+    #atea-products .admin-table {
+        min-width: 850px !important;
+    }
+
+    #atea-products .product-card-header {
+        flex-wrap: wrap;
+    }
+
+    #atea-products .product-card-heading {
+        flex-wrap: wrap !important;
+    }
+}
+#atea-products .admin-table th:last-child {
+    text-align: left !important;
+    padding-left: 45px !important;
+}
+/* Hover Keluar — samakan dengan menu aktif */
+.sidebar-logout .nav-link:hover,
+.sidebar-logout .nav-link:focus {
+    background: rgba(255, 255, 255, .12) !important;
+    color: #fff !important;
+}
+
+.sidebar-logout .nav-link:hover i,
+.sidebar-logout .nav-link:hover p,
+.sidebar-logout .nav-link:focus i,
+.sidebar-logout .nav-link:focus p {
+    color: #fff !important;
+}
+/* ========================================
+   ATEA - HALAMAN PELANGGAN
+======================================== */
+
+/* HEADER TABEL PELANGGAN */
+#atea-customers .admin-table thead th {
+    padding: 15px 17px !important;
+    background: var(--atea-wine-dark) !important;
+    color: #f5e9ed !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    letter-spacing: 1px;
+    border: 0 !important;
+}
+
+/* ISI TABEL */
+#atea-customers .admin-table tbody td {
+    padding: 17px !important;
+    vertical-align: middle !important;
+    border-bottom: 1px solid #f0e7ea !important;
+    font-size: 13px;
+    color: var(--atea-ink);
+}
+
+/* NAMA PELANGGAN */
+#atea-customers .admin-table td strong {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--atea-wine-dark);
+}
+
+/* ID PELANGGAN */
+#atea-customers .admin-table td small {
+    font-size: 11px;
+    color: #9b8991 !important;
+}
+
+/* JUMLAH PESANAN */
+#atea-customers .admin-table td:nth-child(5) {
+    font-weight: 700;
+    color: #6d5360;
+}
+
+/* TOTAL BELANJA */
+#atea-customers .admin-table td:nth-child(6) {
+    font-weight: 700;
+    color: var(--atea-wine);
+    white-space: nowrap;
+}
+
+/* HOVER BARIS */
+#atea-customers .admin-table tbody tr:hover {
+    background: #faf3f6 !important;
+}
+/* BADGE JUMLAH PELANGGAN */
+#atea-customers .admin-card > .card-header .badge {
+    margin-left: auto !important;
+    padding: 7px 13px !important;
+    border-radius: 7px !important;
+    background: #f7eff2 !important;
+    border: 1px solid #eadce2 !important;
+    color: var(--atea-wine) !important;
+    font-family: 'Aileron', sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    letter-spacing: .2px;
+    box-shadow: none !important;
+}
+/* LOGO ATEA SIDEBAR */
+.sidebar-brand {
+    min-height: 76px !important;
+    padding: 10px 22px !important;
+    display: flex;
+    align-items: center;
+}
+
+.sidebar-brand .brand-link {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+}
+
+.atea-sidebar-logo {
+    display: block;
+    width: 245px !important;
+    max-width: 100%;
+    height: 58px !important;
+    object-fit: contain;
+    object-position: left center;
+}

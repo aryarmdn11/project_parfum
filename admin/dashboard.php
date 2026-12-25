@@ -48,18 +48,20 @@ require __DIR__ . '/../includes/admin_header.php';
 
 #atea-dashboard .admin-stat .inner h3 {
     color: #302822;
-    font-family: Georgia, serif;
+    font-family: 'Aileron', sans-serif !important;
     font-size: 34px;
-    font-weight: 600;
+    font-weight: 700;
+    line-height: 1.2;
     margin: 0 0 9px;
+    font-variant-numeric: tabular-nums;
 }
 
 #atea-dashboard .admin-stat .inner .revenue-value {
-    font-family: inherit;
+    font-family: 'Aileron', sans-serif !important;
     font-size: clamp(21px, 2vw, 29px);
+    font-weight: 700;
     overflow-wrap: anywhere;
 }
-
 #atea-dashboard .admin-stat .inner p:last-child {
     color: #968b81;
     font-size: 12px;

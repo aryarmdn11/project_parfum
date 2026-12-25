@@ -163,7 +163,269 @@ $stat = $pdo->query("SELECT
 $title = 'Pesanan';
 require __DIR__ . '/../includes/admin_header.php';
 ?>
+<style>
+#atea-orders .stat-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 22px;
+}
 
+#atea-orders .stat {
+    background: #fff;
+    border: 1px solid #eee8e2;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 3px 14px rgba(45, 25, 30, .035);
+    min-width: 0;
+}
+
+#atea-orders .stat span {
+    display: block;
+    color: #81776e;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+#atea-orders .stat b {
+    display: block;
+    color: #302822;
+    font-family: Georgia, serif;
+    font-size: clamp(22px, 2vw, 30px);
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 991px) {
+    #atea-orders .stat-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 575px) {
+    #atea-orders .stat-row {
+        gap: 10px;
+    }
+
+    #atea-orders .stat {
+        padding: 15px;
+    }
+}
+/* Filter status pesanan */
+#atea-orders .filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 22px;
+    padding: 14px 16px;
+    background: #fff;
+    border: 1px solid #eee8e2;
+    border-radius: 12px;
+    box-shadow: 0 3px 14px rgba(45, 25, 30, .035);
+}
+
+#atea-orders .filter-row a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 15px;
+    border: 1px solid #e9e1db;
+    border-radius: 20px;
+    color: #6f6259;
+    background: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all .2s ease;
+}
+
+#atea-orders .filter-row a:hover {
+    color: #79091f;
+    border-color: #79091f;
+    background: #fcf7f8;
+}
+
+#atea-orders .filter-row a.active {
+    color: #fff;
+    background: #79091f;
+    border-color: #79091f;
+}
+/* Kartu pesanan */
+#atea-orders .admin-order {
+    background: #fff;
+    border: 1px solid #eee8e2;
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 3px 14px rgba(45, 25, 30, .035);
+}
+
+#atea-orders .order-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #f0ebe6;
+}
+
+#atea-orders .order-items {
+    padding: 16px 0;
+}
+
+#atea-orders .order-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 0;
+    border-top: 1px solid #f0ebe6;
+    border-bottom: 1px solid #f0ebe6;
+    color: #302822;
+    font-weight: 700;
+}
+
+#atea-orders .order-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+@media (max-width: 575px) {
+    #atea-orders .admin-order {
+        padding: 15px;
+    }
+
+    #atea-orders .order-total {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+/* Header informasi pesanan */
+#atea-orders .order-head {
+    color: #302822;
+}
+
+#atea-orders .order-head strong {
+    color: #79091f;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+#atea-orders .order-head small {
+    display: block;
+    margin-top: 5px;
+    color: #8a8078;
+    font-size: 12px;
+}
+
+#atea-orders .order-head .badge {
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+/* Detail produk dalam pesanan */
+#atea-orders .order-items {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#atea-orders .order-items > div {
+    padding: 10px 0;
+    border-bottom: 1px solid #f3efeb;
+}
+
+#atea-orders .order-items > div:last-child {
+    border-bottom: none;
+}
+
+#atea-orders .order-items strong {
+    color: #302822;
+    font-size: 13px;
+}
+
+#atea-orders .order-items small {
+    color: #8a8078;
+    font-size: 12px;
+}
+/* Total pembayaran pesanan */
+#atea-orders .order-total {
+    color: #6f6259;
+    font-size: 13px;
+}
+
+#atea-orders .order-total strong,
+#atea-orders .order-total b {
+    color: #79091f;
+    font-family: Inter, sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+}
+/* Informasi pelanggan dan alamat */
+#atea-orders .admin-order details {
+    margin-top: 14px;
+    padding: 14px 16px;
+    background: #faf8f6;
+    border: 1px solid #eee8e2;
+    border-radius: 10px;
+}
+
+#atea-orders .admin-order details summary {
+    color: #79091f;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#atea-orders .admin-order details summary:hover {
+    color: #a21b35;
+}
+
+#atea-orders .admin-order details > div {
+    margin-top: 12px;
+    color: #6f6259;
+    font-size: 13px;
+    line-height: 1.7;
+}
+/* Responsif halaman pesanan */
+@media (max-width: 768px) {
+    #atea-orders .stat-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #atea-orders .filter-row {
+        gap: 7px;
+        padding: 12px;
+    }
+
+    #atea-orders .filter-row a {
+        padding: 7px 11px;
+        font-size: 11px;
+    }
+
+    #atea-orders .admin-order {
+        padding: 15px;
+    }
+
+    #atea-orders .order-head {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 400px) {
+    #atea-orders .stat-row {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+
+<div id="atea-orders">
 <div class="stat-row">
   <div class="stat"><span>Total pesanan</span><b><?= (int)$stat['total_order'] ?></b></div>
   <div class="stat"><span>Menunggu pembayaran</span><b><?= (int)$stat['menunggu'] ?></b></div>
@@ -247,5 +509,5 @@ require __DIR__ . '/../includes/admin_header.php';
   <?php endif; ?>
 </div>
 <?php endforeach; ?>
-
+</div>
 <?php require __DIR__ . '/../includes/admin_footer.php'; ?>

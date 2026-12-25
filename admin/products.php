@@ -100,6 +100,7 @@ foreach($pdo->query('SELECT * FROM produk_variants ORDER BY id_produk,ukuran_ml'
 $title='Produk & Stok';
 require __DIR__ . '/../includes/admin_header.php';
 ?>
+<div id="atea-products">
 <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
  <p class="muted mb-0">Kelola katalog parfum dan varian. Perubahan produk aktif akan tercermin di halaman toko.</p>
  <button class="btn btn-sm" style="background:#651f35;color:#fff" data-bs-toggle="collapse" data-bs-target="#formProdukBaru"><i class="bi bi-plus-lg me-1"></i> Tambah Produk</button>
@@ -120,7 +121,20 @@ require __DIR__ . '/../includes/admin_header.php';
 </div>
 <?php foreach($prods as $p): ?>
 <div class="card admin-card mb-3" id="p<?= (int)$p['id_produk'] ?>">
- <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2"><div><h3 class="card-title"><?= h($p['nama_produk']) ?></h3><small class="text-secondary">ID #<?= (int)$p['id_produk'] ?> · <?= h($p['nama_kategori']) ?> · <?= h($p['konsentrasi']) ?></small></div><span class="badge <?= $p['status_produk']==='aktif'?'text-bg-success':'text-bg-secondary' ?>"><?= h($p['status_produk']) ?></span></div>
+ <div class="card-header product-card-header">
+    <div class="product-card-heading">
+        <h3 class="card-title"><?= h($p['nama_produk']) ?></h3>
+        <small class="text-secondary">
+            ID #<?= (int)$p['id_produk'] ?> ·
+            <?= h($p['nama_kategori']) ?> ·
+            <?= h($p['konsentrasi']) ?>
+        </small>
+    </div>
+
+    <span class="badge <?= $p['status_produk']==='aktif'?'text-bg-success':'text-bg-secondary' ?>">
+        <?= h($p['status_produk']) ?>
+    </span>
+</div>
  <div class="card-body">
   <form method="post" class="row g-2 align-items-end mb-3"><?= csrf_field() ?><input type="hidden" name="action" value="update_product"><input type="hidden" name="id_produk" value="<?= (int)$p['id_produk'] ?>">
    <div class="col-md-4"><label class="form-label small">Nama produk</label><input class="form-control form-control-sm" name="nama_produk" value="<?= h($p['nama_produk']) ?>" required></div>
@@ -129,31 +143,165 @@ require __DIR__ . '/../includes/admin_header.php';
    <div class="col-md-2"><label class="form-label small">Status</label><select class="form-select form-select-sm" name="status_produk"><option value="aktif" <?= $p['status_produk']==='aktif'?'selected':'' ?>>Aktif</option><option value="nonaktif" <?= $p['status_produk']==='nonaktif'?'selected':'' ?>>Nonaktif</option></select></div>
    <div class="col-md-5"><label class="form-label small">Path gambar</label><input class="form-control form-control-sm" name="gambar" value="<?= h($p['gambar']) ?>" placeholder="assets/nama-bottle.svg"></div>
    <div class="col-md-7"><label class="form-label small">Deskripsi</label><input class="form-control form-control-sm" name="deskripsi" value="<?= h($p['deskripsi']) ?>"></div>
-   <div class="col-12 d-flex gap-2"><button class="btn btn-sm" style="background:#651f35;color:#fff">Simpan Perubahan</button></div>
+   <div class="col-12 product-save-row">
+    <button type="submit" class="btn btn-primary">
+        Simpan Perubahan
+    </button>
+</div>
   </form>
-  <div class="table-responsive"><table class="table table-sm table-hover admin-table align-middle"><thead><tr><th>SKU</th><th>Ukuran</th><th>Harga normal</th><th>Harga jual</th><th>Stok</th><th>Status</th><th>Aksi</th></tr></thead><tbody>
-  <?php foreach($vars[$p['id_produk']]??[] as $v): ?><tr><form method="post"><?= csrf_field() ?><input type="hidden" name="action" value="update_variant"><input type="hidden" name="id_variant" value="<?= (int)$v['id_variant'] ?>">
-   <td><?= h($v['sku']) ?></td><td><?= (int)$v['ukuran_ml'] ?> ml</td>
-   <td><input class="form-control form-control-sm" style="width:110px" type="number" min="0" name="harga_normal" value="<?= (int)$v['harga_normal'] ?>"></td>
-   <td><input class="form-control form-control-sm" style="width:110px" type="number" min="0" name="harga" value="<?= (int)$v['harga'] ?>"></td>
-   <td><input class="form-control form-control-sm" style="width:75px" type="number" min="0" name="stok" value="<?= (int)$v['stok'] ?>"></td>
-   <td><select class="form-select form-select-sm" name="status_variant"><option value="aktif" <?= $v['status_variant']==='aktif'?'selected':'' ?>>Aktif</option><option value="nonaktif" <?= $v['status_variant']==='nonaktif'?'selected':'' ?>>Nonaktif</option></select></td>
-   <td><div class="d-flex gap-1"><button class="btn btn-sm btn-outline-secondary">Simpan</button></form><form method="post" onsubmit="return confirm('Hapus/nonaktifkan varian ini?')"><?= csrf_field() ?><input type="hidden" name="action" value="delete_variant"><input type="hidden" name="id_variant" value="<?= (int)$v['id_variant'] ?>"><button class="btn btn-sm btn-outline-danger" title="Hapus varian"><i class="bi bi-trash"></i></button></form></div></td>
-  </tr><?php endforeach; ?>
-  <?php if(empty($vars[$p['id_produk']])): ?><tr><td colspan="7" class="text-secondary">Belum ada varian.</td></tr><?php endif; ?>
-  </tbody></table></div>
-  <div class="border rounded p-3 mt-3"><strong class="small d-block mb-2">Tambah Varian</strong>
-   <form method="post" class="row g-2 align-items-end"><?= csrf_field() ?><input type="hidden" name="action" value="create_variant"><input type="hidden" name="id_produk" value="<?= (int)$p['id_produk'] ?>">
-    <div class="col-6 col-md-2"><label class="form-label small">SKU</label><input class="form-control form-control-sm" name="sku" placeholder="ATEA-XXX-30" required></div>
-    <div class="col-6 col-md-1"><label class="form-label small">Ukuran ml</label><input class="form-control form-control-sm" type="number" min="1" name="ukuran_ml" required></div>
-    <div class="col-6 col-md-2"><label class="form-label small">Harga normal</label><input class="form-control form-control-sm" type="number" min="0" name="harga_normal" value="0" required></div>
-    <div class="col-6 col-md-2"><label class="form-label small">Harga jual</label><input class="form-control form-control-sm" type="number" min="0" name="harga" value="0" required></div>
-    <div class="col-6 col-md-1"><label class="form-label small">Stok</label><input class="form-control form-control-sm" type="number" min="0" name="stok" value="0" required></div>
-    <div class="col-6 col-md-2"><button class="btn btn-sm w-100" style="background:#651f35;color:#fff">Tambah Varian</button></div>
-   </form>
-  </div>
-  <form method="post" class="mt-3 text-end" onsubmit="return confirm('Hapus produk ini? Jika sudah dipakai transaksi, produk akan diarsipkan agar riwayat pesanan aman.')"><?= csrf_field() ?><input type="hidden" name="action" value="delete_product"><input type="hidden" name="id_produk" value="<?= (int)$p['id_produk'] ?>"><button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash me-1"></i> Hapus / Arsipkan Produk</button></form>
+    <div class="table-responsive">
+    <table class="table table-sm table-hover admin-table align-middle">
+        <thead>
+            <tr>
+                <th>SKU</th>
+                <th>Ukuran</th>
+                <th>Harga normal</th>
+                <th>Harga jual</th>
+                <th>Stok</th>
+                <th>Status</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+
+        <tbody>
+        <?php foreach($vars[$p['id_produk']]??[] as $v): ?>
+            <tr>
+                <td><?= h($v['sku']) ?></td>
+
+                <td><?= (int)$v['ukuran_ml'] ?> ml</td>
+
+                <td>
+                    <input
+                        form="variant-update-<?= (int)$v['id_variant'] ?>"
+                        class="form-control form-control-sm"
+                        style="width:110px"
+                        type="number"
+                        min="0"
+                        name="harga_normal"
+                        value="<?= (int)$v['harga_normal'] ?>"
+                    >
+                </td>
+
+                <td>
+                    <input
+                        form="variant-update-<?= (int)$v['id_variant'] ?>"
+                        class="form-control form-control-sm"
+                        style="width:110px"
+                        type="number"
+                        min="0"
+                        name="harga"
+                        value="<?= (int)$v['harga'] ?>"
+                    >
+                </td>
+
+                <td>
+                    <input
+                        form="variant-update-<?= (int)$v['id_variant'] ?>"
+                        class="form-control form-control-sm"
+                        style="width:75px"
+                        type="number"
+                        min="0"
+                        name="stok"
+                        value="<?= (int)$v['stok'] ?>"
+                    >
+                </td>
+
+                <td>
+                    <select
+                        form="variant-update-<?= (int)$v['id_variant'] ?>"
+                        class="form-select form-select-sm"
+                        name="status_variant"
+                    >
+                        <option value="aktif" <?= $v['status_variant']==='aktif'?'selected':'' ?>>Aktif</option>
+                        <option value="nonaktif" <?= $v['status_variant']==='nonaktif'?'selected':'' ?>>Nonaktif</option>
+                    </select>
+                </td>
+
+                <td>
+                    <div class="variant-actions">
+
+                        <form
+                            method="post"
+                            id="variant-update-<?= (int)$v['id_variant'] ?>"
+                        >
+                            <?= csrf_field() ?>
+                            <input type="hidden" name="action" value="update_variant">
+                            <input type="hidden" name="id_variant" value="<?= (int)$v['id_variant'] ?>">
+
+                            <button type="submit" class="btn btn-sm">
+                                Simpan
+                            </button>
+                        </form>
+
+                        <form
+                            method="post"
+                            onsubmit="return confirm('Hapus/nonaktifkan varian ini?')"
+                        >
+                            <?= csrf_field() ?>
+                            <input type="hidden" name="action" value="delete_variant">
+                            <input type="hidden" name="id_variant" value="<?= (int)$v['id_variant'] ?>">
+
+                            <button type="submit" class="btn btn-sm" title="Hapus varian">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </form>
+
+                    </div>
+                </td>
+            </tr>
+        <?php endforeach; ?>
+
+        <?php if(empty($vars[$p['id_produk']])): ?>
+            <tr>
+                <td colspan="7" class="text-secondary">Belum ada varian.</td>
+            </tr>
+        <?php endif; ?>
+        </tbody>
+    </table>
+    </div>
+  <div class="product-variant-form mt-3">
+    <strong class="d-block mb-3">Tambah Varian</strong>
+
+    <form method="post" class="row g-2 align-items-end">
+        <?= csrf_field() ?>
+        <input type="hidden" name="action" value="create_variant">
+        <input type="hidden" name="id_produk" value="<?= (int)$p['id_produk'] ?>">
+
+        <div class="col-6 col-md-2">
+            <label class="form-label small">SKU</label>
+            <input class="form-control form-control-sm" name="sku" placeholder="ATEA-XXX-30" required>
+        </div>
+
+        <div class="col-6 col-md-1">
+            <label class="form-label small">Ukuran ml</label>
+            <input class="form-control form-control-sm" type="number" min="1" name="ukuran_ml" required>
+        </div>
+
+        <div class="col-6 col-md-2">
+            <label class="form-label small">Harga normal</label>
+            <input class="form-control form-control-sm" type="number" min="0" name="harga_normal" value="0" required>
+        </div>
+
+        <div class="col-6 col-md-2">
+            <label class="form-label small">Harga jual</label>
+            <input class="form-control form-control-sm" type="number" min="0" name="harga" value="0" required>
+        </div>
+
+        <div class="col-6 col-md-1">
+            <label class="form-label small">Stok</label>
+            <input class="form-control form-control-sm" type="number" min="0" name="stok" value="0" required>
+        </div>
+
+        <div class="col-6 col-md-auto">
+            <button type="submit" class="btn btn-sm product-add-variant-btn">
+                Tambah Varian
+            </button>
+        </div>
+    </form>
+</div>
+  <form method="post" class="product-delete-form" onsubmit="return confirm('Hapus produk ini? Jika sudah dipakai transaksi, produk akan diarsipkan agar riwayat pesanan aman.')"><?= csrf_field() ?><input type="hidden" name="action" value="delete_product"><input type="hidden" name="id_produk" value="<?= (int)$p['id_produk'] ?>"><button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash me-1"></i> Hapus / Arsipkan</button></form>
  </div>
 </div>
 <?php endforeach; ?>
+</div>
 <?php require __DIR__ . '/../includes/admin_footer.php'; ?>
